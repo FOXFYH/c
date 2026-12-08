@@ -1,6 +1,6 @@
 ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--
-  存储测试网页版 · 文件管理器        当前版本 6.31
+  存储测试网页版 · 文件管理器        当前版本 6.32
   ★ 版本规则(改代码者必读): 每次修改 +0.01, 2.99 升 3.0。
     改完必须同步"三处版本号", 三处一致才算改完:
       ① 本备注的「当前版本」
@@ -96,7 +96,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>文件管理 v6.31</title>
+<title>文件管理 v6.32</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:40px}
@@ -138,7 +138,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 <body>
 <div id="mainUI">
 <div class="header">
-  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.31</span></h3>
+  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.32</span></h3>
   <div class="header-right">
     <span>路径:</span>
     <span id="folderPath" style="font-weight:bold;color:#b8860b">/</span>
@@ -4034,10 +4034,7 @@ async function batchSync(skipLock){
           updateSyncButton('☁️');
           notifyParent('syncComplete',{pulled:0,uploaded:0,conflicts:0,deleted:0});
           notifyParentSyncState('done',{pulled:0,uploaded:0,conflicts:0,deleted:0});
-          if(!window._deferredIndexRefresh){
-            window._deferredIndexRefresh=true;
-            setTimeout(()=>{window._deferredIndexRefresh=false;refreshCloudIndex().catch(()=>{});},60000);
-          }
+          // 2.127：没有改动就不扫全表索引；等下次打开文件管理 / 手动「刷新」时再拉
           return;
         }
         // 本地没有任何索引（新设备首装）才必须问一次云端索引
@@ -4152,8 +4149,8 @@ async function batchSync(skipLock){
           setLastSyncTime(Date.now());
         }
       }
-      // 同步完成后刷新云端索引，确保本地状态与云端一致
-      await refreshCloudIndex();
+      // 2.127：上传回执里已带云端版本号，本地 S/E 当场就更新了；不再每次同步都扫全表索引
+      // （全表索引只在：打开文件管理、手动刷新、新设备首装 时拉一次）
       renderFileList();
       toast('同步完成 | 上传:'+uploaded+' 冲突:'+conflicts+' 无改动:'+noUpdate);
       notifyParent('syncComplete',{pulled:0,uploaded,conflicts,deleted:0});
@@ -4533,9 +4530,16 @@ window.addEventListener('message',function(e){
     // ---- 文件操作 ----
     case 'open':
     case 'setCurrentFile':
-      currentFileName=data.currentFileName||data.name||'';
-      currentFileContent=data.currentContent||data.content||'';
-      document.getElementById('fileNameInput').value=currentFileName;
+      // 2.127：打开文件管理时不再清空「当前编辑文件」；并且只在这个时刻扫一次云端索引（老板要求：点到收藏夹才扫）
+      if(data.currentFileName||data.name){
+        currentFileName=data.currentFileName||data.name||'';
+        currentFileContent=data.currentContent||data.content||'';
+        document.getElementById('fileNameInput').value=currentFileName;
+      }
+      if(data.type==='open'&&Date.now()-(window._lastIdxScan||0)>30000){
+        window._lastIdxScan=Date.now();
+        setTimeout(function(){try{refreshCloudIndex()}catch(e){}},300);
+      }
       renderFileList();
       // 如果cloudFileCache为空，主动读取云端索引以显示同步状态
       if(cloudFileCache.size===0&&AUTH_USERNAME&&AUTH_PASSWORD){
