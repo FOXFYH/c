@@ -4169,6 +4169,17 @@ body.reading-open{overflow:hidden}
 .bank-card.folder-card{border-color:#9fd8b3;background:linear-gradient(180deg,rgba(34,120,70,.18),rgba(20,80,48,.12))}
 .bank-card.folder-card .bcl-name{color:#7fe0a6;font-weight:700}
 .bank-card.folder-card .bcl-count{color:#8fd8ae}
+/* 2026-12-08：文件夹卡压成一行（原三行，高度砍一半以上）；题库卡的名字/题数也并到同一行 */
+.bank-card.folder-card{padding:0}
+.bank-card.folder-card:hover{transform:none}
+.bank-card.folder-card > .bc-line{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer}
+.bank-card.folder-card > .bc-line .bcl-name{flex:1;min-width:0;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bank-card.folder-card > .bc-line .bcl-count{font-size:12px;color:var(--text-muted);white-space:nowrap}
+.bank-card.folder-card > .bc-line .bcl-arrow{font-size:12px;color:var(--accent-1)}
+.bank-card.folder-card > .bc-header,
+.bank-card.folder-card > .bc-desc{display:none}
+.bank-card .bc-header > div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bank-card .bc-count{margin-top:0}
 .bank-badge.folder{color:#146b3a;background:#e9f8ef;border:1px solid #b7e3c8}
 .bank-folder-bar{margin:10px 0 4px}
 .bank-folder-path{font-size:13px;color:var(--text-secondary);margin-bottom:8px}
