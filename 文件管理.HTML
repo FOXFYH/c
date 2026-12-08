@@ -1,6 +1,6 @@
 ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--
-  存储测试网页版 · 文件管理器        当前版本 6.38
+  存储测试网页版 · 文件管理器        当前版本 6.35
   ★ 版本规则(改代码者必读): 每次修改 +0.01, 2.99 升 3.0。
     改完必须同步"三处版本号", 三处一致才算改完:
       ① 本备注的「当前版本」
@@ -8,10 +8,6 @@
       ③ 界面徽标(id=appVersionBadge)里的 v1.xx
     改完重新部署到 GitHub 仓库 FOXFYH/b (见 github助手 CLI)。
   版本沿革:
-    6.38 (2026-12-08) 收藏夹核对不单独占条数：打开收藏夹顺带做一次全量同步——读取索引（收藏项是否还在/版本对齐/清掉云端已不存在的）＋拉 4 个系统文件＋推本地待上传＋对齐当前文件，并重置无条件同步计时，避免紧接着再打一轮。
-    6.37 (2026-12-08) 新增「★ 收藏夹」：收藏夹存的只是星标文件的 ID（号码）＋本地 S/E（版本号），不复制内容；视图完全懒加载——不打开不核对、不发任何云端请求，打开时才渲染本地星标并在登录态下自动核对一次（读取索引，云端已不存在的自动移除，并提示一致/待上传/云端更新/冲突各几个；10 秒内重复打开不重复核对）。
-    6.36 (2026-12-08) 新增「无操作自动下线」：设置页按分钟配置（默认 120 分钟），网站开着但连续没有任何人工操作到点即自动下线——停掉自动同步与 5 秒检查（含无条件同步一并跳过），不再产生云端往返；用户一碰页面立即恢复并补一次全量核对。
-    6.35 (2026-12-08) 自动同步改名「自动同步本地变更」并新增「无条件同步」（默认勾选、300 秒，距上次成功同步满时长就全量核对 4 个系统文件＋当前文件，启动时先跑一次）；收发日志只留最近 20 条、今日统计从 0 点起算；本地文件只显示本地 S/E，仅云端文件只显示 ☁=云端号；系统文件登录与打开文件管理时自动补齐本地副本；冲突弹窗写明双方版本号与建议结论，取消 15 秒自动忽略；修「点本地覆盖云端没效果」两处真因（弹窗后 currentFileName 被改回、内容为空未加载）。
     6.27 (2026-11-16) 修勾选报错：批量操作条在 6.23 改版时已移除，但 click 委托里还留着 `updateBatchBar()` 调用（函数不存在）→ 每次点勾选框都抛 ReferenceError。删掉该调用，勾选只切换自己的勾选态（CDP 实测 pageerror 归零）。
 6.26 (2026-11-16) 文件夹单击即进入：此前单击文件夹只记 selectedFolderId（界面无任何变化），必须再点「打开」按钮或双击才进——老板实测「点文件夹没反应」。改法：click 委托里 data-folder 分支直接 navigateFolder（勾选框 [data-check] 与删除 ✕ [data-del-folder] 除外，仍按原逻辑）。双击与「打开」按钮保留。
 6.25 (2026-11-16) 修「临时行 _TL 删不掉」：① 删除兜底——删云端文件时按正牌 ID 查不到行，再按 `<正牌ID>_TL` 查一次，查到就删临时行（以前直接走「云端本来就没这行」→ 静默跳过、行永久留在云端、界面留一条删不掉的 ☁️ 行）；删完连本地索引里的 _TL 残留条目一并清掉。② 转正看门——`syncOneFileTwoPhase` 与批量两阶段里，「收为临时」不再立刻 `clearNewFileFlag`，必须等「转正确认＝转正成功」才清 isNewFile；转正失败保留标记，下次同步重试，「有正牌行才算转正完成」。③ ☁️ 仅存云端行若 ID 以 `_TL` 结尾，行内标注橙色「临时行」并给 ✕ 删除按钮（走同一个删除兜底）。
@@ -100,7 +96,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>文件管理 v6.38</title>
+<title>文件管理 v6.35</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:40px}
@@ -142,7 +138,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 <body>
 <div id="mainUI">
 <div class="header">
-  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.38</span></h3>
+  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.35</span></h3>
   <div class="header-right">
     <span>路径:</span>
     <span id="folderPath" style="font-weight:bold;color:#b8860b">/</span>
@@ -169,7 +165,6 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
   <div class="sheet">
     <div class="sheet-title"><span>更多操作</span><span class="sheet-x" onclick="toggleMoreSheet(false)">✕</span></div>
     <div class="sheet-grid">
-      <button onclick="moreClose();toggleStarredView()">★ 收藏夹</button>
       <button onclick="moreClose();showRenameDialog()">改名</button>
       <button onclick="moreClose();copyCurrentFile()">复制</button>
       <button onclick="moreClose();showMoveFileDialog()">移动到</button>
@@ -190,7 +185,6 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 <div class="btn-row2">
   <button onclick="batchSync(true)" id="syncBtn" style="background:#4A90D9;color:#fff;border-color:#3a7bd5">☁️ 同步</button>
   <button onclick="refreshCloudIndex()" id="refreshBtn" style="background:#8e44ad;color:#fff;border-color:#7d3c98">🔄 刷新</button>
-  <button onclick="toggleStarredView()" id="starredBtn" style="background:#fff;border-color:#e0b030;color:#8a6d3b">★ 收藏夹</button>
   <button onclick="createFolder()" style="background:#f0c040;border-color:#d4a017;color:#333">新建文件夹</button>
   <button onclick="openSelectedFile()" style="background:#27ae60;border-color:#1e8449;color:#fff">打开</button>
   <button onclick="showMoveFileDialog()">移动到</button>
@@ -248,7 +242,6 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
         <div style="display:flex;align-items:center;gap:6px;grid-column:1/-1;margin-top:2px"><input id="syncAutoRefreshOnOpen" type="checkbox" checked><label for="syncAutoRefreshOnOpen" style="margin:0;font-size:11px;color:#666">打开时自动刷新</label></div>
         <div style="display:flex;align-items:center;gap:6px;grid-column:1/-1;margin-top:2px"><input id="syncAutoRefreshAfterAction" type="checkbox" checked><label for="syncAutoRefreshAfterAction" style="margin:0;font-size:11px;color:#666">动作后自动刷新（重命名/移动/复制/删除后刷新云端索引）</label></div>
         <div style="display:flex;align-items:center;gap:6px;grid-column:1/-1;margin-top:2px"><input id="syncFullEnabled" type="checkbox" checked><label for="syncFullEnabled" style="margin:0;font-size:11px;color:#666">无条件同步：不管本地有没有改动，每隔</label><input id="syncFullInterval" type="number" value="300" min="30" max="3600" style="width:64px;padding:2px 4px;border:1px solid #ddd;border-radius:3px;font-size:11px"><label for="syncFullInterval" style="margin:0;font-size:11px;color:#666">秒和云端全量核对一次（系统文件＋当前文件）</label></div>
-        <div style="display:flex;align-items:center;gap:6px;grid-column:1/-1;margin-top:2px"><input id="syncIdleOfflineEnabled" type="checkbox" checked><label for="syncIdleOfflineEnabled" style="margin:0;font-size:11px;color:#666">无操作自动下线：连续</label><input id="syncIdleOfflineMinutes" type="number" value="120" min="1" max="1440" style="width:64px;padding:2px 4px;border:1px solid #ddd;border-radius:3px;font-size:11px"><label for="syncIdleOfflineMinutes" style="margin:0;font-size:11px;color:#666">分钟没有进行任何人工操作就自动下线（停掉自动同步与定时检查，碰一下页面自动恢复）</label></div>
       </div>
     </div>
 
@@ -384,7 +377,7 @@ function initAuthBar(){
 // 存储键名生成函数：所有 localStorage 键通过此函数生成
 function K(suffix){return APP_PREFIX+'_'+suffix}
 
-const DEFAULT_SYNC_CONFIG={enabled:true,apiUrl:PRIMARY_API_URLS[0],webhookUrl:'https://www.kdocs.cn/api/v3/ide/file/519302387327/script/V2-6t4db1ZSsEPesqKsD7aj3/sync_task',token:'',cloudCheckInterval:5,syncThreshold:10,syncDeltaInterval:5,sheetName:'抽奖考试',retryCount:5,retryInterval:2,conflictMode:'manual',semiAutoThreshold:100,semiAutoDownloadLoss:4,semiAutoUploadLoss:4,taskInterval:0,appPrefix:'exam',cacheMaxUsage:0.7,cacheMaxFileChars:1000000,mirrorPrefix:'系统-',autoRefreshOnOpen:true,autoRefreshAfterAction:true,oplogMax:20,oplogKeepDays:7,fullSyncEnabled:true,fullSyncInterval:300,idleOfflineEnabled:true,idleOfflineMinutes:120};
+const DEFAULT_SYNC_CONFIG={enabled:true,apiUrl:PRIMARY_API_URLS[0],webhookUrl:'https://www.kdocs.cn/api/v3/ide/file/519302387327/script/V2-6t4db1ZSsEPesqKsD7aj3/sync_task',token:'',cloudCheckInterval:5,syncThreshold:10,syncDeltaInterval:5,sheetName:'抽奖考试',retryCount:5,retryInterval:2,conflictMode:'manual',semiAutoThreshold:100,semiAutoDownloadLoss:4,semiAutoUploadLoss:4,taskInterval:0,appPrefix:'exam',cacheMaxUsage:0.7,cacheMaxFileChars:1000000,mirrorPrefix:'系统-',autoRefreshOnOpen:true,autoRefreshAfterAction:true,oplogMax:20,oplogKeepDays:7,fullSyncEnabled:true,fullSyncInterval:300};
 
 let syncConfig=null;
 let cloudFileCache=new Map();
@@ -395,9 +388,6 @@ let selectedFileId='';
 let selectedFileName='';
 let selectedFolderId='';  // 选中的文件夹ID（FOLDER_xxx），用于移动/打开文件夹
 let selectedBatchSet=new Set();  // 批量多选集（存文件/文件夹ID字符串）
-// 6.37：收藏夹视图（懒加载：不打开不核对，不产生任何云端请求）
-let _starredOnly=false;
-let _starredVerifiedAt=0;
 let syncMutex=false;
 let syncQueue=[];
 let conflictResolver=null;
@@ -409,9 +399,6 @@ let _networkTimeFetched=0;
 let autoSyncTimer=null;
 let autoSyncCheckTimer=null;
 let lastDeltaSyncTime=0;
-// 6.36：无操作自动下线——最后一次人工操作时刻与下线标志
-let _lastHumanActive=Date.now();
-let _autoOffline=false;
 
 // ========== 文件标志系统（同步逻辑2.1） ==========
 // editingFileId: 当前正在编辑的文件ID（内存，不持久化，只能有一个）
@@ -659,8 +646,6 @@ function getSyncConfig(){
   if(parseInt(syncConfig.oplogMax)===50){syncConfig.oplogMax=20;saveSyncConfig(syncConfig)}
   if(syncConfig.fullSyncEnabled===undefined){syncConfig.fullSyncEnabled=true;saveSyncConfig(syncConfig)}
   if(!parseInt(syncConfig.fullSyncInterval)){syncConfig.fullSyncInterval=300;saveSyncConfig(syncConfig)}
-  if(syncConfig.idleOfflineEnabled===undefined){syncConfig.idleOfflineEnabled=true;saveSyncConfig(syncConfig)}
-  if(!parseInt(syncConfig.idleOfflineMinutes)){syncConfig.idleOfflineMinutes=120;saveSyncConfig(syncConfig)}
   if(syncConfig.oplogKeepDays===undefined){syncConfig.oplogKeepDays=DEFAULT_SYNC_CONFIG.oplogKeepDays;saveSyncConfig(syncConfig)}
   return syncConfig;
 }
@@ -2185,12 +2170,6 @@ function renderFileList(){
       <div class="file-acts">${starHtml}${delHtml}</div>
     </div>`;
   };
-  // 6.37：收藏夹视图——只列星标文件（跨文件夹），不显示文件夹行与云端占位行
-  if(_starredOnly){
-    const sf=idx.filter(f=>!isFolderItem(f)&&f.star);
-    list.innerHTML=sf.length?sf.map(localRow).join(''):'<div style="text-align:center;color:#999;padding:30px 0">收藏夹是空的：在文件行右侧点 ☆ 即可收藏</div>';
-    return;
-  }
   // 场次记录行（文件名规约：场次记录_<姓名>_【<终身号>】）聚合成一个文件展示；解析只认【终身号】
   const ledgerAbsId=name=>{const m=/^场次记录_.+_【([^】]+)】$/.exec(String(name||''));return m?m[1]:''};
   const ledgerTitle=name=>{const m=/^场次记录_(.+)_【([^】]+)】$/.exec(String(name||''));return m?('场次记录_'+m[1]+'【'+m[2]+'】'):String(name||'')};
@@ -2246,50 +2225,6 @@ function renderFileList(){
     html+=renderFilesPlain(displayFiles, cloudAll.filter(f=>f.folder===currentFolder));
   }
   list.innerHTML=html;
-}
-
-// 6.37：收藏夹懒加载——不打开不核对；打开只看本地索引，再按需向云端核对一次（未登录/10 秒内重复打开都不发请求）
-function toggleStarredView(){
-  _starredOnly=!_starredOnly;
-  const b=document.getElementById('starredBtn');
-  if(b){
-    b.style.background=_starredOnly?'#f0c040':'#fff';
-    b.style.color=_starredOnly?'#333':'#8a6d3b';
-    b.textContent=_starredOnly?'★ 收藏夹（点此返回）':'★ 收藏夹';
-  }
-  renderFileList();
-  updateFolderPath();
-  if(_starredOnly)verifyStarredFolder();
-}
-
-async function verifyStarredFolder(){
-  const before=getFileIndex().filter(f=>!isFolderItem(f)&&f.star);
-  if(!before.length){toast('收藏夹是空的');return}
-  if(!AUTH_USERNAME||!AUTH_PASSWORD){toast('未登录：收藏夹只显示本地记录，暂不核对云端');return}
-  if(Date.now()-_starredVerifiedAt<10000)return;
-  _starredVerifiedAt=Date.now();
-  // 6.38：不单独为收藏夹打一条——打开收藏夹就顺带做一次全量同步：
-  // 读取索引（核对收藏项是否还在、版本对齐、清掉云端已不存在的）＋拉 4 个系统文件＋推本地待上传＋对齐当前文件
-  toast('正在全量同步（含收藏夹核对）…');
-  try{
-    await refreshCloudIndex();
-    if(typeof runFullReconcile==='function')await runFullReconcile('收藏夹核对');
-  }catch(e){}
-  if(!_starredOnly)return;
-  const after=getFileIndex().filter(f=>!isFolderItem(f)&&f.star);
-  const gone=before.length-after.length;
-  let ok=0,pending=0,behind=0,conflict=0;
-  after.forEach(f=>{
-    const st=getFileSyncStatus(f);
-    if(st.label==='与云端一致')ok++;
-    else if(st.label==='待上传'||st.label==='本地新文件')pending++;
-    else if(st.label==='版本落后于云端'||st.label==='仅存于云端')behind++;
-    else if(st.label==='与云端版本冲突')conflict++;
-  });
-  let msg='全量同步完成 · 收藏夹核对：一致 '+ok+'，待上传 '+pending+'，云端更新 '+behind+'，冲突 '+conflict;
-  if(gone)msg+='，云端已不存在 '+gone+'（已自动移除）';
-  toast(msg,conflict?'warn':'info');
-  renderFileList();
 }
 
 document.getElementById('fileList').addEventListener('click',function(e){
@@ -2361,11 +2296,6 @@ document.getElementById('fileList').addEventListener('dblclick',function(e){
 
 // 导航到指定文件夹（folderId为空=根目录）
 function navigateFolder(folderId){
-  if(_starredOnly){
-    _starredOnly=false;
-    const b=document.getElementById('starredBtn');
-    if(b){b.style.background='#fff';b.style.color='#8a6d3b';b.textContent='★ 收藏夹'}
-  }
   currentFolder=folderId||'';
   renderFileList();
   pruneBatchSet();
@@ -2376,7 +2306,6 @@ function navigateFolder(folderId){
 function updateFolderPath(){
   const pathEl=document.getElementById('folderPath');
   if(!pathEl)return;
-  if(_starredOnly){pathEl.innerHTML='<span style="color:#b8860b">★ 收藏夹</span>';return}
   if(!currentFolder){pathEl.innerHTML='<span style="cursor:pointer" onclick="navigateFolder(\'\')">/</span>';return}
   // 从当前文件夹ID向上追溯，构建路径数组
   const pathParts=[];
@@ -3629,8 +3558,6 @@ function showSyncSettings(){
   document.getElementById('syncCloudCheckInterval').value=config.cloudCheckInterval||5;
   const _fse=document.getElementById('syncFullEnabled');if(_fse)_fse.checked=config.fullSyncEnabled!==false;
   const _fsi=document.getElementById('syncFullInterval');if(_fsi)_fsi.value=config.fullSyncInterval||300;
-  const _ioe=document.getElementById('syncIdleOfflineEnabled');if(_ioe)_ioe.checked=config.idleOfflineEnabled!==false;
-  const _iom=document.getElementById('syncIdleOfflineMinutes');if(_iom)_iom.value=config.idleOfflineMinutes||120;
   document.getElementById('syncThreshold').value=config.syncThreshold||10;
   document.getElementById('syncDeltaInterval').value=config.syncDeltaInterval||5;
   document.getElementById('syncRetryCount').value=config.retryCount||5;
@@ -3661,8 +3588,6 @@ function saveSyncSettings(){
     cloudCheckInterval:cloudCheckInterval,
     fullSyncEnabled:(document.getElementById('syncFullEnabled')?document.getElementById('syncFullEnabled').checked:true),
     fullSyncInterval:(parseInt((document.getElementById('syncFullInterval')||{}).value)||300),
-    idleOfflineEnabled:(document.getElementById('syncIdleOfflineEnabled')?document.getElementById('syncIdleOfflineEnabled').checked:true),
-    idleOfflineMinutes:(parseInt((document.getElementById('syncIdleOfflineMinutes')||{}).value)||120),
     syncThreshold:parseInt(document.getElementById('syncThreshold').value)||10,
     syncDeltaInterval:parseInt(document.getElementById('syncDeltaInterval').value)||5,
     retryCount:parseInt(document.getElementById('syncRetryCount').value)||5,
@@ -3875,49 +3800,11 @@ function updateSyncButton(icon){
 
 function startAutoSync(){
   stopAutoSync();
-  if(_autoOffline)return;
   const config=getSyncConfig();
   if(!config.enabled)return;
   autoSyncCheckTimer=setInterval(()=>{
     checkAutoSyncTriggers();
   },5000);
-}
-
-// 6.36：一碰页面就记一次人工操作；若已下线则立即恢复同步
-function _markHumanActive(){
-  _lastHumanActive=Date.now();
-  if(!_autoOffline)return;
-  _autoOffline=false;
-  hideIdleBanner();
-  updateSyncButton('☁️');
-  toast('已恢复同步');
-  startAutoSync();
-  if(AUTH_USERNAME)setTimeout(function(){if(!syncMutex)runFullReconcile('恢复同步')},800);
-}
-
-function enterIdleOffline(){
-  if(_autoOffline)return;
-  _autoOffline=true;
-  stopAutoSync();
-  updateSyncButton('⏸');
-  showIdleBanner(parseInt(getSyncConfig().idleOfflineMinutes)||120);
-}
-
-function showIdleBanner(minutes){
-  let el=document.getElementById('idleOfflineBanner');
-  if(!el){
-    el=document.createElement('div');
-    el.id='idleOfflineBanner';
-    el.style.cssText='position:fixed;left:0;right:0;bottom:0;padding:6px 10px;background:#fff3cd;border-top:1px solid #ffe08a;color:#8a6d3b;font-size:11px;text-align:center;z-index:99999;pointer-events:none';
-    document.body.appendChild(el);
-  }
-  el.textContent='💤 已自动下线：连续 '+minutes+' 分钟没有任何人工操作。点一下页面即恢复同步。';
-  el.style.display='block';
-}
-
-function hideIdleBanner(){
-  const el=document.getElementById('idleOfflineBanner');
-  if(el)el.style.display='none';
 }
 
 function stopAutoSync(){
@@ -3928,11 +3815,6 @@ function stopAutoSync(){
 function checkAutoSyncTriggers(){
   const config=getSyncConfig();
   if(!config.enabled)return;
-  // 6.36：连续无人工操作到点→自动下线，本次及以后不再产生同步/检查流量
-  if(config.idleOfflineEnabled!==false){
-    const idleMs=(parseInt(config.idleOfflineMinutes)||120)*60000;
-    if(Date.now()-_lastHumanActive>=idleMs){enterIdleOffline();return}
-  }
   if(syncMutex)return;
   const now=Date.now();
   const deltaIntervalMs=(config.syncDeltaInterval||5)*1000;
@@ -5192,7 +5074,6 @@ window.addEventListener('message',function(e){
     // ---- 生命周期 ----
     case 'mainReady':
     case 'mainActivated':
-      _markHumanActive();
       startAutoSync();
       break;
 
@@ -5214,7 +5095,6 @@ window.addEventListener('message',function(e){
       if(data.password){AUTH_PASSWORD=data.password;localStorage.setItem(K('auth_pass'),data.password)}
       document.getElementById('usernameInput').value=AUTH_USERNAME;
       document.getElementById('passwordInput').value=AUTH_PASSWORD;
-      _markHumanActive();
       startAutoSync();
       notifyParent('sessionReady',{appPrefix:APP_PREFIX});
       if(data.syncOnReady&&!window._sessionSyncDone){
@@ -5259,10 +5139,6 @@ window.addEventListener('message',function(e){
   // 先解析配置得到真实 APP_PREFIX，再读取设备号与登录凭据
   // （原解析期读取会落在默认前缀下，导致凭据恒为空、一直提示未登录）
   const config=getSyncConfig();
-  // 6.36：任何人工操作都记一次活动（鼠标/触摸/键盘/输入/滚轮），下线状态下一碰即恢复
-  ['pointerdown','keydown','input','wheel','touchstart'].forEach(function(ev){
-    document.addEventListener(ev,_markHumanActive,{passive:true,capture:true});
-  });
   ensureDeviceId();
   loadAuthFromStorage();
   initAuthBar();
