@@ -1,6 +1,6 @@
 ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--
-  存储测试网页版 · 文件管理器        当前版本 6.36
+  存储测试网页版 · 文件管理器        当前版本 6.37
   ★ 版本规则(改代码者必读): 每次修改 +0.01, 2.99 升 3.0。
     改完必须同步"三处版本号", 三处一致才算改完:
       ① 本备注的「当前版本」
@@ -8,6 +8,7 @@
       ③ 界面徽标(id=appVersionBadge)里的 v1.xx
     改完重新部署到 GitHub 仓库 FOXFYH/b (见 github助手 CLI)。
   版本沿革:
+    6.37 (2026-12-08) 修「总账-/学生- 在文件管理器里看不见」：这两类文件是宿主推送时落在根上的（folder 为空），6.23 起根目录只显示文件夹，于是被折叠藏掉。现进「学生」文件夹（FOLDER_STU__*）时，把没挂文件夹的「总账-/学生-/场次记录_」一并显示，根目录仍保持只列文件夹。
     6.36 (2026-12-08) 修「系统-学生总成绩 一直 0 字、☁️，系统-考试数据 只有云端号」：旧补拉条件只抓 cloudOnly=true，而总成绩是“索引在、cloudOnly=false、内容为空” → 永远不补。改为打开管理时把所有 EXAM_SYS_* 里「只有云端号」或「有索引但本地无内容」的都补拉；批量读取后再查一遍，仍缺的逐个 downloadCloudFileById 兜底（大文件/拆分超时不至于静默失败）。
     6.35 (2026-12-08) 星标防误触：文件行的 ★/☆ 不再点一下就切，改为弹窗确认，写明「设为星标＝内容常驻本地、清缓存不淘汰、不改版本号/不优先上传」或「取消星标＝改存 IndexedDB、空间紧张可能被清、云端不受影响」，确认后才生效。
     6.34 (2026-12-08) 修「冲突点了处置没效果、同步完又弹同样两个冲突」：真因是冲突处置三件套（用本地覆盖云端 / 接受云端 / 另存冲突版本）开头都调 syncCurrentFileFromLocal()，它把 currentFileName 改回宿主“当前打开文件”——弹窗里的冲突文件是学生-stu_heng，实际处理的却是当前打开的另一个文件，所以该文件永远消不掉。改法：弹窗时把目标钉进 conflictFileName，三个处置全按它取文件名与内容（内容缺失时按名从缓存/IDB 取），不再调 syncCurrentFileFromLocal；同一文件弹窗未关时不再叠加第二个弹窗。CDP 桩测：宿主当前=A、冲突=B，点本地覆盖云端后请求 ID=IDB、B 的 S/E 对齐、弹窗关闭。
@@ -100,7 +101,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>文件管理 v6.36</title>
+<title>文件管理 v6.37</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:40px}
@@ -142,7 +143,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 <body>
 <div id="mainUI">
 <div class="header">
-  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.36</span></h3>
+  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.37</span></h3>
   <div class="header-right">
     <span>路径:</span>
     <span id="folderPath" style="font-weight:bold;color:#b8860b">/</span>
@@ -2143,7 +2144,14 @@ function renderFileList(){
   // 兼容 folder 写成名称但没有对应文件夹项的情况（如「系统」）：这类文件在根目录也显示，避免永远看不到
   const folderIdSet = new Set(idx.filter(isFolderItem).map(f => f.id));
   const orphanFolder = f => currentFolder === '' && !!f.folder && !folderIdSet.has(f.folder);
-  const displayFiles = idx.filter(f => !isFolderItem(f) && ((f.folder || '') === currentFolder || orphanFolder(f)));
+  const displayFiles = idx.filter(f => {
+    if(isFolderItem(f))return false;
+    if((f.folder || '') === currentFolder || orphanFolder(f))return true;
+    // 6.37：总账/详账/场次记录历史上可能没挂文件夹（推送落在根上），进「学生」文件夹时一并显示，别被根目录折叠藏掉
+    if(currentFolder.indexOf('FOLDER_STU__') === 0 && !f.folder
+       && /^(总账-|学生-|场次记录_)/.test(String(f.name || '')))return true;
+    return false;
+  });
   // —— 6.23 新架构积分体系：按三文件夹分组展示 + 场次记录按【终身号】聚合成一个文件 ——
   const cloudAll=[];
   if(cloudFileCache.size>0){
