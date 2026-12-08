@@ -1,6 +1,6 @@
 ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--
-  存储测试网页版 · 文件管理器        当前版本 6.35
+  存储测试网页版 · 文件管理器        当前版本 6.36
   ★ 版本规则(改代码者必读): 每次修改 +0.01, 2.99 升 3.0。
     改完必须同步"三处版本号", 三处一致才算改完:
       ① 本备注的「当前版本」
@@ -8,6 +8,7 @@
       ③ 界面徽标(id=appVersionBadge)里的 v1.xx
     改完重新部署到 GitHub 仓库 FOXFYH/b (见 github助手 CLI)。
   版本沿革:
+    6.36 (2026-12-08) 修「系统-学生总成绩 一直 0 字、☁️，系统-考试数据 只有云端号」：旧补拉条件只抓 cloudOnly=true，而总成绩是“索引在、cloudOnly=false、内容为空” → 永远不补。改为打开管理时把所有 EXAM_SYS_* 里「只有云端号」或「有索引但本地无内容」的都补拉；批量读取后再查一遍，仍缺的逐个 downloadCloudFileById 兜底（大文件/拆分超时不至于静默失败）。
     6.35 (2026-12-08) 星标防误触：文件行的 ★/☆ 不再点一下就切，改为弹窗确认，写明「设为星标＝内容常驻本地、清缓存不淘汰、不改版本号/不优先上传」或「取消星标＝改存 IndexedDB、空间紧张可能被清、云端不受影响」，确认后才生效。
     6.34 (2026-12-08) 修「冲突点了处置没效果、同步完又弹同样两个冲突」：真因是冲突处置三件套（用本地覆盖云端 / 接受云端 / 另存冲突版本）开头都调 syncCurrentFileFromLocal()，它把 currentFileName 改回宿主“当前打开文件”——弹窗里的冲突文件是学生-stu_heng，实际处理的却是当前打开的另一个文件，所以该文件永远消不掉。改法：弹窗时把目标钉进 conflictFileName，三个处置全按它取文件名与内容（内容缺失时按名从缓存/IDB 取），不再调 syncCurrentFileFromLocal；同一文件弹窗未关时不再叠加第二个弹窗。CDP 桩测：宿主当前=A、冲突=B，点本地覆盖云端后请求 ID=IDB、B 的 S/E 对齐、弹窗关闭。
     6.33 (2026-12-08) 冲突弹窗写明文件名与 S/E/云端号（2.125/2.124），取消 15 秒自动忽略；系统文件常驻；本地/云端号分栏显示。
@@ -99,7 +100,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>文件管理 v6.35</title>
+<title>文件管理 v6.36</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:40px}
@@ -141,7 +142,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 <body>
 <div id="mainUI">
 <div class="header">
-  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.35</span></h3>
+  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.36</span></h3>
   <div class="header-right">
     <span>路径:</span>
     <span id="folderPath" style="font-weight:bold;color:#b8860b">/</span>
@@ -4585,10 +4586,32 @@ window.addEventListener('message',function(e){
         window._lastIdxScan=Date.now();
         setTimeout(function(){try{refreshCloudIndex()}catch(e){}},300);
       }
-      // 2.128：系统级文件必须留一份在本地——打开管理时，发现哪个系统文件只在云端就立刻补拉
+      // 6.36：系统级文件必须有一份在本地——打开管理时，凡系统文件“只有云端号”或“有索引但内容是空的”都要补拉；
+      //       批量读取失败/大文件超时的，再逐个下载兜底（学生总成绩曾因索引在、内容没下来而一直显 0 字 ☁️）
       if(data.type==='open'){
-        const _sysCloud=getFileIndex().filter(function(f){return !isFolderItem(f)&&f.cloudOnly&&/^EXAM_SYS_/.test(String(f.id||''))}).map(function(f){return f.id});
-        if(_sysCloud.length){setTimeout(function(){try{pullAllCloudFilesByIds(_sysCloud)}catch(e){}},600)}
+        const _sysMissing=function(){
+          return getFileIndex().filter(function(f){
+            if(isFolderItem(f)||!/^EXAM_SYS_/.test(String(f.id||'')))return false;
+            if(f.cloudOnly)return true;
+            const _fd=loadFileDataById(f.id);
+            return !(_fd&&_fd.data);
+          });
+        };
+        const _need=_sysMissing().map(function(f){return f.id});
+        if(_need.length){
+          setTimeout(function(){
+            (async function(){
+              try{
+                await pullAllCloudFilesByIds(_need);
+                const _left=_sysMissing();
+                for(const _f of _left){
+                  try{await downloadCloudFileById(_f.id,_f.name)}catch(e){}
+                }
+                renderFileList();
+              }catch(e){}
+            })();
+          },600);
+        }
       }
       renderFileList();
       // 如果cloudFileCache为空，主动读取云端索引以显示同步状态
