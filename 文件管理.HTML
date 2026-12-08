@@ -1,6 +1,6 @@
 ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--
-  存储测试网页版 · 文件管理器        当前版本 6.36
+  存储测试网页版 · 文件管理器        当前版本 6.37
   ★ 版本规则(改代码者必读): 每次修改 +0.01, 2.99 升 3.0。
     改完必须同步"三处版本号", 三处一致才算改完:
       ① 本备注的「当前版本」
@@ -8,6 +8,7 @@
       ③ 界面徽标(id=appVersionBadge)里的 v1.xx
     改完重新部署到 GitHub 仓库 FOXFYH/b (见 github助手 CLI)。
   版本沿革:
+    6.37 (2026-12-08) 新增「★ 收藏夹」：收藏夹存的只是星标文件的 ID（号码）＋本地 S/E（版本号），不复制内容；视图完全懒加载——不打开不核对、不发任何云端请求，打开时才渲染本地星标并在登录态下自动核对一次（读取索引，云端已不存在的自动移除，并提示一致/待上传/云端更新/冲突各几个；10 秒内重复打开不重复核对）。
     6.36 (2026-12-08) 新增「无操作自动下线」：设置页按分钟配置（默认 120 分钟），网站开着但连续没有任何人工操作到点即自动下线——停掉自动同步与 5 秒检查（含无条件同步一并跳过），不再产生云端往返；用户一碰页面立即恢复并补一次全量核对。
     6.35 (2026-12-08) 自动同步改名「自动同步本地变更」并新增「无条件同步」（默认勾选、300 秒，距上次成功同步满时长就全量核对 4 个系统文件＋当前文件，启动时先跑一次）；收发日志只留最近 20 条、今日统计从 0 点起算；本地文件只显示本地 S/E，仅云端文件只显示 ☁=云端号；系统文件登录与打开文件管理时自动补齐本地副本；冲突弹窗写明双方版本号与建议结论，取消 15 秒自动忽略；修「点本地覆盖云端没效果」两处真因（弹窗后 currentFileName 被改回、内容为空未加载）。
     6.27 (2026-11-16) 修勾选报错：批量操作条在 6.23 改版时已移除，但 click 委托里还留着 `updateBatchBar()` 调用（函数不存在）→ 每次点勾选框都抛 ReferenceError。删掉该调用，勾选只切换自己的勾选态（CDP 实测 pageerror 归零）。
@@ -98,7 +99,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>文件管理 v6.36</title>
+<title>文件管理 v6.37</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:40px}
@@ -140,7 +141,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 <body>
 <div id="mainUI">
 <div class="header">
-  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.36</span></h3>
+  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.37</span></h3>
   <div class="header-right">
     <span>路径:</span>
     <span id="folderPath" style="font-weight:bold;color:#b8860b">/</span>
@@ -167,6 +168,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
   <div class="sheet">
     <div class="sheet-title"><span>更多操作</span><span class="sheet-x" onclick="toggleMoreSheet(false)">✕</span></div>
     <div class="sheet-grid">
+      <button onclick="moreClose();toggleStarredView()">★ 收藏夹</button>
       <button onclick="moreClose();showRenameDialog()">改名</button>
       <button onclick="moreClose();copyCurrentFile()">复制</button>
       <button onclick="moreClose();showMoveFileDialog()">移动到</button>
@@ -187,6 +189,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 <div class="btn-row2">
   <button onclick="batchSync(true)" id="syncBtn" style="background:#4A90D9;color:#fff;border-color:#3a7bd5">☁️ 同步</button>
   <button onclick="refreshCloudIndex()" id="refreshBtn" style="background:#8e44ad;color:#fff;border-color:#7d3c98">🔄 刷新</button>
+  <button onclick="toggleStarredView()" id="starredBtn" style="background:#fff;border-color:#e0b030;color:#8a6d3b">★ 收藏夹</button>
   <button onclick="createFolder()" style="background:#f0c040;border-color:#d4a017;color:#333">新建文件夹</button>
   <button onclick="openSelectedFile()" style="background:#27ae60;border-color:#1e8449;color:#fff">打开</button>
   <button onclick="showMoveFileDialog()">移动到</button>
@@ -391,6 +394,9 @@ let selectedFileId='';
 let selectedFileName='';
 let selectedFolderId='';  // 选中的文件夹ID（FOLDER_xxx），用于移动/打开文件夹
 let selectedBatchSet=new Set();  // 批量多选集（存文件/文件夹ID字符串）
+// 6.37：收藏夹视图（懒加载：不打开不核对，不产生任何云端请求）
+let _starredOnly=false;
+let _starredVerifiedAt=0;
 let syncMutex=false;
 let syncQueue=[];
 let conflictResolver=null;
@@ -2178,6 +2184,12 @@ function renderFileList(){
       <div class="file-acts">${starHtml}${delHtml}</div>
     </div>`;
   };
+  // 6.37：收藏夹视图——只列星标文件（跨文件夹），不显示文件夹行与云端占位行
+  if(_starredOnly){
+    const sf=idx.filter(f=>!isFolderItem(f)&&f.star);
+    list.innerHTML=sf.length?sf.map(localRow).join(''):'<div style="text-align:center;color:#999;padding:30px 0">收藏夹是空的：在文件行右侧点 ☆ 即可收藏</div>';
+    return;
+  }
   // 场次记录行（文件名规约：场次记录_<姓名>_【<终身号>】）聚合成一个文件展示；解析只认【终身号】
   const ledgerAbsId=name=>{const m=/^场次记录_.+_【([^】]+)】$/.exec(String(name||''));return m?m[1]:''};
   const ledgerTitle=name=>{const m=/^场次记录_(.+)_【([^】]+)】$/.exec(String(name||''));return m?('场次记录_'+m[1]+'【'+m[2]+'】'):String(name||'')};
@@ -2233,6 +2245,45 @@ function renderFileList(){
     html+=renderFilesPlain(displayFiles, cloudAll.filter(f=>f.folder===currentFolder));
   }
   list.innerHTML=html;
+}
+
+// 6.37：收藏夹懒加载——不打开不核对；打开只看本地索引，再按需向云端核对一次（未登录/10 秒内重复打开都不发请求）
+function toggleStarredView(){
+  _starredOnly=!_starredOnly;
+  const b=document.getElementById('starredBtn');
+  if(b){
+    b.style.background=_starredOnly?'#f0c040':'#fff';
+    b.style.color=_starredOnly?'#333':'#8a6d3b';
+    b.textContent=_starredOnly?'★ 收藏夹（点此返回）':'★ 收藏夹';
+  }
+  renderFileList();
+  updateFolderPath();
+  if(_starredOnly)verifyStarredFolder();
+}
+
+async function verifyStarredFolder(){
+  const before=getFileIndex().filter(f=>!isFolderItem(f)&&f.star);
+  if(!before.length){toast('收藏夹是空的');return}
+  if(!AUTH_USERNAME||!AUTH_PASSWORD){toast('未登录：收藏夹只显示本地记录，暂不核对云端');return}
+  if(Date.now()-_starredVerifiedAt<10000)return;
+  _starredVerifiedAt=Date.now();
+  toast('正在核对收藏夹…');
+  try{await refreshCloudIndex()}catch(e){}
+  if(!_starredOnly)return;
+  const after=getFileIndex().filter(f=>!isFolderItem(f)&&f.star);
+  const gone=before.length-after.length;
+  let ok=0,pending=0,behind=0,conflict=0;
+  after.forEach(f=>{
+    const st=getFileSyncStatus(f);
+    if(st.label==='与云端一致')ok++;
+    else if(st.label==='待上传'||st.label==='本地新文件')pending++;
+    else if(st.label==='版本落后于云端'||st.label==='仅存于云端')behind++;
+    else if(st.label==='与云端版本冲突')conflict++;
+  });
+  let msg='收藏夹核对：一致 '+ok+'，待上传 '+pending+'，云端更新 '+behind+'，冲突 '+conflict;
+  if(gone)msg+='，云端已不存在 '+gone+'（已自动移除）';
+  toast(msg,conflict?'warn':'info');
+  renderFileList();
 }
 
 document.getElementById('fileList').addEventListener('click',function(e){
@@ -2304,6 +2355,11 @@ document.getElementById('fileList').addEventListener('dblclick',function(e){
 
 // 导航到指定文件夹（folderId为空=根目录）
 function navigateFolder(folderId){
+  if(_starredOnly){
+    _starredOnly=false;
+    const b=document.getElementById('starredBtn');
+    if(b){b.style.background='#fff';b.style.color='#8a6d3b';b.textContent='★ 收藏夹'}
+  }
   currentFolder=folderId||'';
   renderFileList();
   pruneBatchSet();
@@ -2314,6 +2370,7 @@ function navigateFolder(folderId){
 function updateFolderPath(){
   const pathEl=document.getElementById('folderPath');
   if(!pathEl)return;
+  if(_starredOnly){pathEl.innerHTML='<span style="color:#b8860b">★ 收藏夹</span>';return}
   if(!currentFolder){pathEl.innerHTML='<span style="cursor:pointer" onclick="navigateFolder(\'\')">/</span>';return}
   // 从当前文件夹ID向上追溯，构建路径数组
   const pathParts=[];
