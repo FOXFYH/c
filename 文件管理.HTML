@@ -1,6 +1,6 @@
 ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--
-  存储测试网页版 · 文件管理器        当前版本 6.37
+  存储测试网页版 · 文件管理器        当前版本 6.38
   ★ 版本规则(改代码者必读): 每次修改 +0.01, 2.99 升 3.0。
     改完必须同步"三处版本号", 三处一致才算改完:
       ① 本备注的「当前版本」
@@ -8,6 +8,7 @@
       ③ 界面徽标(id=appVersionBadge)里的 v1.xx
     改完重新部署到 GitHub 仓库 FOXFYH/b (见 github助手 CLI)。
   版本沿革:
+    6.38 (2026-12-08) 收藏夹核对不单独占条数：打开收藏夹顺带做一次全量同步——读取索引（收藏项是否还在/版本对齐/清掉云端已不存在的）＋拉 4 个系统文件＋推本地待上传＋对齐当前文件，并重置无条件同步计时，避免紧接着再打一轮。
     6.37 (2026-12-08) 新增「★ 收藏夹」：收藏夹存的只是星标文件的 ID（号码）＋本地 S/E（版本号），不复制内容；视图完全懒加载——不打开不核对、不发任何云端请求，打开时才渲染本地星标并在登录态下自动核对一次（读取索引，云端已不存在的自动移除，并提示一致/待上传/云端更新/冲突各几个；10 秒内重复打开不重复核对）。
     6.36 (2026-12-08) 新增「无操作自动下线」：设置页按分钟配置（默认 120 分钟），网站开着但连续没有任何人工操作到点即自动下线——停掉自动同步与 5 秒检查（含无条件同步一并跳过），不再产生云端往返；用户一碰页面立即恢复并补一次全量核对。
     6.35 (2026-12-08) 自动同步改名「自动同步本地变更」并新增「无条件同步」（默认勾选、300 秒，距上次成功同步满时长就全量核对 4 个系统文件＋当前文件，启动时先跑一次）；收发日志只留最近 20 条、今日统计从 0 点起算；本地文件只显示本地 S/E，仅云端文件只显示 ☁=云端号；系统文件登录与打开文件管理时自动补齐本地副本；冲突弹窗写明双方版本号与建议结论，取消 15 秒自动忽略；修「点本地覆盖云端没效果」两处真因（弹窗后 currentFileName 被改回、内容为空未加载）。
@@ -99,7 +100,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>文件管理 v6.37</title>
+<title>文件管理 v6.38</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:40px}
@@ -141,7 +142,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 <body>
 <div id="mainUI">
 <div class="header">
-  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.37</span></h3>
+  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.38</span></h3>
   <div class="header-right">
     <span>路径:</span>
     <span id="folderPath" style="font-weight:bold;color:#b8860b">/</span>
@@ -2267,8 +2268,13 @@ async function verifyStarredFolder(){
   if(!AUTH_USERNAME||!AUTH_PASSWORD){toast('未登录：收藏夹只显示本地记录，暂不核对云端');return}
   if(Date.now()-_starredVerifiedAt<10000)return;
   _starredVerifiedAt=Date.now();
-  toast('正在核对收藏夹…');
-  try{await refreshCloudIndex()}catch(e){}
+  // 6.38：不单独为收藏夹打一条——打开收藏夹就顺带做一次全量同步：
+  // 读取索引（核对收藏项是否还在、版本对齐、清掉云端已不存在的）＋拉 4 个系统文件＋推本地待上传＋对齐当前文件
+  toast('正在全量同步（含收藏夹核对）…');
+  try{
+    await refreshCloudIndex();
+    if(typeof runFullReconcile==='function')await runFullReconcile('收藏夹核对');
+  }catch(e){}
   if(!_starredOnly)return;
   const after=getFileIndex().filter(f=>!isFolderItem(f)&&f.star);
   const gone=before.length-after.length;
@@ -2280,7 +2286,7 @@ async function verifyStarredFolder(){
     else if(st.label==='版本落后于云端'||st.label==='仅存于云端')behind++;
     else if(st.label==='与云端版本冲突')conflict++;
   });
-  let msg='收藏夹核对：一致 '+ok+'，待上传 '+pending+'，云端更新 '+behind+'，冲突 '+conflict;
+  let msg='全量同步完成 · 收藏夹核对：一致 '+ok+'，待上传 '+pending+'，云端更新 '+behind+'，冲突 '+conflict;
   if(gone)msg+='，云端已不存在 '+gone+'（已自动移除）';
   toast(msg,conflict?'warn':'info');
   renderFileList();
