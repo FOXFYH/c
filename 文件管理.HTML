@@ -1,6 +1,6 @@
 ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--
-  存储测试网页版 · 文件管理器        当前版本 6.34
+  存储测试网页版 · 文件管理器        当前版本 6.35
   ★ 版本规则(改代码者必读): 每次修改 +0.01, 2.99 升 3.0。
     改完必须同步"三处版本号", 三处一致才算改完:
       ① 本备注的「当前版本」
@@ -96,7 +96,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>文件管理 v6.34</title>
+<title>文件管理 v6.35</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:40px}
@@ -138,7 +138,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 <body>
 <div id="mainUI">
 <div class="header">
-  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.34</span></h3>
+  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.35</span></h3>
   <div class="header-right">
     <span>路径:</span>
     <span id="folderPath" style="font-weight:bold;color:#b8860b">/</span>
@@ -229,7 +229,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 
     <!-- 第二类：自动同步参数 -->
     <div style="border:1px solid #d5f5e3;border-radius:6px;padding:8px 10px;margin-bottom:10px;background:#f0faf4">
-      <div style="font-size:12px;font-weight:bold;color:#1e8449;margin-bottom:6px">🔄 自动同步参数</div>
+      <div style="font-size:12px;font-weight:bold;color:#1e8449;margin-bottom:6px">🔄 自动同步参数（本地变更）</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 10px">
         <div><label style="font-size:11px;color:#666">检查间隔(分)</label><input id="syncCloudCheckInterval" type="number" value="5" min="1" max="60" title="定时检查云端变化的间隔分钟数，到期自动触发同步" style="width:100%;padding:3px 6px;border:1px solid #ddd;border-radius:3px;font-size:11px;margin-top:2px"></div>
         <div><label style="font-size:11px;color:#666">同步差值</label><input id="syncThreshold" type="number" value="10" min="1" max="50" title="受监控文件（编辑+镜像）的累计版本差值达到此数时触发同步" style="width:100%;padding:3px 6px;border:1px solid #ddd;border-radius:3px;font-size:11px;margin-top:2px"></div>
@@ -241,6 +241,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
         <div style="display:flex;align-items:center;gap:6px;grid-column:1/-1;margin-top:2px"><input id="syncEnabled" type="checkbox" checked><label for="syncEnabled" style="margin:0;font-size:11px;color:#666">启用云同步</label></div>
         <div style="display:flex;align-items:center;gap:6px;grid-column:1/-1;margin-top:2px"><input id="syncAutoRefreshOnOpen" type="checkbox" checked><label for="syncAutoRefreshOnOpen" style="margin:0;font-size:11px;color:#666">打开时自动刷新</label></div>
         <div style="display:flex;align-items:center;gap:6px;grid-column:1/-1;margin-top:2px"><input id="syncAutoRefreshAfterAction" type="checkbox" checked><label for="syncAutoRefreshAfterAction" style="margin:0;font-size:11px;color:#666">动作后自动刷新（重命名/移动/复制/删除后刷新云端索引）</label></div>
+        <div style="display:flex;align-items:center;gap:6px;grid-column:1/-1;margin-top:2px"><input id="syncFullEnabled" type="checkbox" checked><label for="syncFullEnabled" style="margin:0;font-size:11px;color:#666">无条件同步：不管本地有没有改动，每隔</label><input id="syncFullInterval" type="number" value="300" min="30" max="3600" style="width:64px;padding:2px 4px;border:1px solid #ddd;border-radius:3px;font-size:11px"><label for="syncFullInterval" style="margin:0;font-size:11px;color:#666">秒和云端全量核对一次（系统文件＋当前文件）</label></div>
       </div>
     </div>
 
@@ -376,7 +377,7 @@ function initAuthBar(){
 // 存储键名生成函数：所有 localStorage 键通过此函数生成
 function K(suffix){return APP_PREFIX+'_'+suffix}
 
-const DEFAULT_SYNC_CONFIG={enabled:true,apiUrl:PRIMARY_API_URLS[0],webhookUrl:'https://www.kdocs.cn/api/v3/ide/file/519302387327/script/V2-6t4db1ZSsEPesqKsD7aj3/sync_task',token:'',cloudCheckInterval:5,syncThreshold:10,syncDeltaInterval:5,sheetName:'抽奖考试',retryCount:5,retryInterval:2,conflictMode:'manual',semiAutoThreshold:100,semiAutoDownloadLoss:4,semiAutoUploadLoss:4,taskInterval:0,appPrefix:'exam',cacheMaxUsage:0.7,cacheMaxFileChars:1000000,mirrorPrefix:'系统-',autoRefreshOnOpen:true,autoRefreshAfterAction:true,oplogMax:20,oplogKeepDays:7};
+const DEFAULT_SYNC_CONFIG={enabled:true,apiUrl:PRIMARY_API_URLS[0],webhookUrl:'https://www.kdocs.cn/api/v3/ide/file/519302387327/script/V2-6t4db1ZSsEPesqKsD7aj3/sync_task',token:'',cloudCheckInterval:5,syncThreshold:10,syncDeltaInterval:5,sheetName:'抽奖考试',retryCount:5,retryInterval:2,conflictMode:'manual',semiAutoThreshold:100,semiAutoDownloadLoss:4,semiAutoUploadLoss:4,taskInterval:0,appPrefix:'exam',cacheMaxUsage:0.7,cacheMaxFileChars:1000000,mirrorPrefix:'系统-',autoRefreshOnOpen:true,autoRefreshAfterAction:true,oplogMax:20,oplogKeepDays:7,fullSyncEnabled:true,fullSyncInterval:300};
 
 let syncConfig=null;
 let cloudFileCache=new Map();
@@ -643,6 +644,8 @@ function getSyncConfig(){
   if(syncConfig.oplogMax===undefined){syncConfig.oplogMax=DEFAULT_SYNC_CONFIG.oplogMax;saveSyncConfig(syncConfig)}
   // 2.129：老板要求收发日志只显示最近 20 条；旧默认 50 自动迁到 20
   if(parseInt(syncConfig.oplogMax)===50){syncConfig.oplogMax=20;saveSyncConfig(syncConfig)}
+  if(syncConfig.fullSyncEnabled===undefined){syncConfig.fullSyncEnabled=true;saveSyncConfig(syncConfig)}
+  if(!parseInt(syncConfig.fullSyncInterval)){syncConfig.fullSyncInterval=300;saveSyncConfig(syncConfig)}
   if(syncConfig.oplogKeepDays===undefined){syncConfig.oplogKeepDays=DEFAULT_SYNC_CONFIG.oplogKeepDays;saveSyncConfig(syncConfig)}
   return syncConfig;
 }
@@ -3553,6 +3556,8 @@ function showSyncSettings(){
   document.getElementById('syncSemiAutoDownloadLoss').value=config.semiAutoDownloadLoss||4;
   document.getElementById('syncSemiAutoUploadLoss').value=config.semiAutoUploadLoss||4;
   document.getElementById('syncCloudCheckInterval').value=config.cloudCheckInterval||5;
+  const _fse=document.getElementById('syncFullEnabled');if(_fse)_fse.checked=config.fullSyncEnabled!==false;
+  const _fsi=document.getElementById('syncFullInterval');if(_fsi)_fsi.value=config.fullSyncInterval||300;
   document.getElementById('syncThreshold').value=config.syncThreshold||10;
   document.getElementById('syncDeltaInterval').value=config.syncDeltaInterval||5;
   document.getElementById('syncRetryCount').value=config.retryCount||5;
@@ -3581,6 +3586,8 @@ function saveSyncSettings(){
     token:DEFAULT_SYNC_CONFIG.token,
     sheetName:DEFAULT_SYNC_CONFIG.sheetName,
     cloudCheckInterval:cloudCheckInterval,
+    fullSyncEnabled:(document.getElementById('syncFullEnabled')?document.getElementById('syncFullEnabled').checked:true),
+    fullSyncInterval:(parseInt((document.getElementById('syncFullInterval')||{}).value)||300),
     syncThreshold:parseInt(document.getElementById('syncThreshold').value)||10,
     syncDeltaInterval:parseInt(document.getElementById('syncDeltaInterval').value)||5,
     retryCount:parseInt(document.getElementById('syncRetryCount').value)||5,
@@ -3828,12 +3835,15 @@ function checkAutoSyncTriggers(){
     autoSyncCurrentFile('差值触发(累计+'+totalDiff+')');
     return;
   }
+  // 2.130：无条件同步——不管本地有没有改动，距上次同步≥N 秒就和云端全量核对一次（系统文件+当前文件）
   const lastAny=getLastSyncTime();
-  const checkIntervalMs=(config.cloudCheckInterval||5)*60*1000;
-  if(lastAny>0&&now-lastAny>=checkIntervalMs){
-    lastDeltaSyncTime=now;
-    autoSyncCurrentFile('定时触发');
-    return;
+  if(config.fullSyncEnabled!==false){
+    const fullMs=(parseInt(config.fullSyncInterval)||300)*1000;
+    if(!lastAny||now-lastAny>=fullMs){
+      lastDeltaSyncTime=now;
+      runFullReconcile('无条件同步');
+      return;
+    }
   }
 }
 
@@ -3843,6 +3853,18 @@ async function autoSyncCurrentFile(reason){
   if(!config.enabled)return;
   syncCurrentFileFromLocal();
   await batchSync();
+}
+
+// 2.130：无条件同步/启动核对＝拉 4 个系统文件 + 当前文件对齐 + 把本地待上传的推上去
+async function runFullReconcile(reason){
+  if(syncMutex||!AUTH_USERNAME)return;
+  try{
+    const sys=['EXAM_SYS_STUDENT_INFO','EXAM_SYS_RECORDS','EXAM_SYS_LEVELS','EXAM_SYS_TOTALS'].map(function(k){return k+'__'+AUTH_USERNAME});
+    try{await pullAllCloudFilesByIds(sys)}catch(e){}
+    try{if(typeof syncCurrentFileFromLocal==='function')syncCurrentFileFromLocal()}catch(e){}
+    await batchSync();
+    setLastSyncTime(Date.now());
+  }catch(e){}
 }
 
 // ========== 批量同步引擎：逐文件两阶段提交（同步提交→转正确认） ==========
@@ -4166,9 +4188,7 @@ async function batchSync(skipLock){
 function triggerLoginSync(){
   const config=getSyncConfig();
   if(!config.enabled)return;
-  setTimeout(()=>{
-    if(!syncMutex)batchSync();
-  },2000);
+  setTimeout(()=>{ if(!syncMutex)runFullReconcile('启动核对'); },2000);
 }
 
 // 冲突处置模式解析：返回 'overwrite'(暴力覆盖) | 'ask'(人工处理) | 'accept_cloud'(接受云端)
