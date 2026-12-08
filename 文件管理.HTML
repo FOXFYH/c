@@ -1,6 +1,6 @@
 ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--
-  存储测试网页版 · 文件管理器        当前版本 6.33
+  存储测试网页版 · 文件管理器        当前版本 6.34
   ★ 版本规则(改代码者必读): 每次修改 +0.01, 2.99 升 3.0。
     改完必须同步"三处版本号", 三处一致才算改完:
       ① 本备注的「当前版本」
@@ -8,6 +8,8 @@
       ③ 界面徽标(id=appVersionBadge)里的 v1.xx
     改完重新部署到 GitHub 仓库 FOXFYH/b (见 github助手 CLI)。
   版本沿革:
+    6.34 (2026-12-08) 修「冲突点了处置没效果、同步完又弹同样两个冲突」：真因是冲突处置三件套（用本地覆盖云端 / 接受云端 / 另存冲突版本）开头都调 syncCurrentFileFromLocal()，它把 currentFileName 改回宿主“当前打开文件”——弹窗里的冲突文件是学生-stu_heng，实际处理的却是当前打开的另一个文件，所以该文件永远消不掉。改法：弹窗时把目标钉进 conflictFileName，三个处置全按它取文件名与内容（内容缺失时按名从缓存/IDB 取），不再调 syncCurrentFileFromLocal；同一文件弹窗未关时不再叠加第二个弹窗。CDP 桩测：宿主当前=A、冲突=B，点本地覆盖云端后请求 ID=IDB、B 的 S/E 对齐、弹窗关闭。
+    6.33 (2026-12-08) 冲突弹窗写明文件名与 S/E/云端号（2.125/2.124），取消 15 秒自动忽略；系统文件常驻；本地/云端号分栏显示。
     6.27 (2026-11-16) 修勾选报错：批量操作条在 6.23 改版时已移除，但 click 委托里还留着 `updateBatchBar()` 调用（函数不存在）→ 每次点勾选框都抛 ReferenceError。删掉该调用，勾选只切换自己的勾选态（CDP 实测 pageerror 归零）。
 6.26 (2026-11-16) 文件夹单击即进入：此前单击文件夹只记 selectedFolderId（界面无任何变化），必须再点「打开」按钮或双击才进——老板实测「点文件夹没反应」。改法：click 委托里 data-folder 分支直接 navigateFolder（勾选框 [data-check] 与删除 ✕ [data-del-folder] 除外，仍按原逻辑）。双击与「打开」按钮保留。
 6.25 (2026-11-16) 修「临时行 _TL 删不掉」：① 删除兜底——删云端文件时按正牌 ID 查不到行，再按 `<正牌ID>_TL` 查一次，查到就删临时行（以前直接走「云端本来就没这行」→ 静默跳过、行永久留在云端、界面留一条删不掉的 ☁️ 行）；删完连本地索引里的 _TL 残留条目一并清掉。② 转正看门——`syncOneFileTwoPhase` 与批量两阶段里，「收为临时」不再立刻 `clearNewFileFlag`，必须等「转正确认＝转正成功」才清 isNewFile；转正失败保留标记，下次同步重试，「有正牌行才算转正完成」。③ ☁️ 仅存云端行若 ID 以 `_TL` 结尾，行内标注橙色「临时行」并给 ✕ 删除按钮（走同一个删除兜底）。
@@ -96,7 +98,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>文件管理 v6.33</title>
+<title>文件管理 v6.34</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:40px}
@@ -138,7 +140,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 <body>
 <div id="mainUI">
 <div class="header">
-  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.33</span></h3>
+  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.34</span></h3>
   <div class="header-right">
     <span>路径:</span>
     <span id="folderPath" style="font-weight:bold;color:#b8860b">/</span>
@@ -391,6 +393,8 @@ let syncMutex=false;
 let syncQueue=[];
 let conflictResolver=null;
 let pendingCloudVersion=null;
+// 6.34：冲突弹窗一弹出就把目标文件名钉死——处理时不许再被“当前打开文件”覆盖
+let conflictFileName='';
 let conflictContext='';
 let lastSyncTime=0;
 let _networkTime=null;
@@ -1804,6 +1808,9 @@ function _updateCountdownDisplay(){
 }
 
 function showSyncConflict(cloudVer,context,passedLocalVer,passedSyncVer){
+  // 6.34：同一个文件已经弹着冲突框时不再叠加第二遍（同步一轮里上传/下载各报一次会像“两个冲突”）
+  if(document.getElementById('sync-conflict-modal').style.display==='flex'
+     && conflictFileName===(currentFileName||''))return;
   // 优先使用调用方传入的版本号，避免重新读取时因竞态拿到不一致的值
   const localVer=passedLocalVer!==undefined?passedLocalVer:getFileVersion(currentFileName);
   const syncVer=passedSyncVer!==undefined?passedSyncVer:getLastSyncVersion(currentFileName);
@@ -1814,6 +1821,7 @@ function showSyncConflict(cloudVer,context,passedLocalVer,passedSyncVer){
   document.getElementById('cloudVersion').textContent=cloudVer;
   document.getElementById('syncVersion').textContent=syncVer;
   conflictContext=context||'';
+  conflictFileName=currentFileName||'';   // 6.34：钉死本条冲突的目标文件
   const desc=document.getElementById('conflictDesc');
   const btnDeleteCloud=document.getElementById('btnDeleteCloud');
   // 2.124：按 S/E/云端号直接给出四种走向的结论，不再只说「云端版本更高」
@@ -1833,6 +1841,7 @@ function closeSyncConflict(){
   document.getElementById('mainUI').style.display='';
   pendingCloudVersion=null;
   conflictContext='';
+  conflictFileName='';
   if(conflictResolver){
     const r=conflictResolver;
     conflictResolver=null;
@@ -1844,9 +1853,11 @@ function closeSyncConflict(){
 async function acceptCloudVersion(){
   try{
     toast('正在获取云端版本...');
-    syncCurrentFileFromLocal();
-    const fileName=currentFileName||'';
+    /* 6.34：用弹窗钉死的冲突文件，绝不调 syncCurrentFileFromLocal()——
+       它会把 currentFileName 改回宿主“当前打开文件”，导致处理的是别的文件，冲突永远消不掉 */
+    const fileName=conflictFileName||currentFileName||'';
     if(!fileName){toast('无法接受：缺少文件名');closeSyncConflict();return}
+    if(currentFileName!==fileName){currentFileName=fileName;const _fd0=loadFileData(fileName);currentFileContent=_fd0?(_fd0.data||''):''}
     const meta=getFileMeta(fileName);
     const cloudResult=await findFileInCloudById(meta.id);
     if(!cloudResult.networkOk){
@@ -1885,8 +1896,9 @@ async function acceptCloudVersion(){
 async function saveConflictVersion(){
   try{
     toast('正在创建冲突版本...');
-    syncCurrentFileFromLocal();
-    if(!currentFileName){closeSyncConflict();return}
+    const _cfn=conflictFileName||currentFileName||'';
+    if(!_cfn){closeSyncConflict();return}
+    if(currentFileName!==_cfn){currentFileName=_cfn;const _fd1=loadFileData(_cfn);currentFileContent=_fd1?(_fd1.data||''):''}
   const netTime=await getNetworkTime();
   const ts=formatBeijingTime(netTime).replace(/[-: ]/g,'').substring(0,14);
   const ext=currentFileName.match(/\.\w+$/)?currentFileName.match(/\.\w+$/)[0]:'';
@@ -1954,12 +1966,12 @@ async function saveConflictVersion(){
 async function overwriteCloudWithLocal(){
   try{
     toast('正在覆盖云端...');
-    syncCurrentFileFromLocal();
-    const fileName=currentFileName||'';
-    // 2.128：内容没在内存里时，按文件名从本地缓存/IndexedDB 重新取一次，避免“点覆盖却没内容”静默失败
-    let content=currentFileContent;
+    /* 6.34：目标＝弹窗钉死的冲突文件（不再 syncCurrentFileFromLocal 改回宿主当前文件） */
+    const fileName=conflictFileName||currentFileName||'';
+    if(!fileName){toast('无法覆盖：缺少文件名');closeSyncConflict();return}
+    let content=(currentFileName===fileName?currentFileContent:'');
     if(!content){const _fd=loadFileData(fileName);content=_fd?(_fd.data||''):''}
-    if(!fileName||!content){toast('无法覆盖：缺少文件名或内容（本地这份内容还没缓存，先点开文件再试）');closeSyncConflict();return}
+    if(!content){toast('无法覆盖：缺少内容（本地这份内容还没缓存，先点开文件再试）');closeSyncConflict();return}
     const meta=getFileMeta(fileName);
     const localE=getFileVersion(fileName); // 本地终点号E
     const localS=getLastSyncVersion(fileName); // 本地起点号S
@@ -2004,8 +2016,7 @@ async function overwriteCloudWithLocal(){
 async function deleteCloudVersion(){
   try{
     toast('正在删除云端版本...');
-    syncCurrentFileFromLocal();
-    const fileName=currentFileName||'';
+    const fileName=conflictFileName||currentFileName||'';
     if(!fileName){toast('无法操作：缺少文件名');closeSyncConflict();return}
     const meta=getFileMeta(fileName);
     const cloudResult=await findFileInCloudById(meta.id);
