@@ -1,6 +1,6 @@
 ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--
-  存储测试网页版 · 文件管理器        当前版本 6.39
+  存储测试网页版 · 文件管理器        当前版本 6.40
   ★ 版本规则(改代码者必读): 每次修改 +0.01, 2.99 升 3.0。
     改完必须同步"三处版本号", 三处一致才算改完:
       ① 本备注的「当前版本」
@@ -8,6 +8,7 @@
       ③ 界面徽标(id=appVersionBadge)里的 v1.xx
     改完重新部署到 GitHub 仓库 FOXFYH/b (见 github助手 CLI)。
   版本沿革:
+    6.40 (2026-12-08) 超长内容改「横向生长」：整JSON超 30000 字不再新增 -2/-3 行，续段从表头「横向生长起点」列（T 列）起往右依次写（U、V…），读回时按段拼回；旧 -2 行仍兼容读取。云端「文件管理器6.0 挑战专用」脚本同步支持横向段读写。
     6.39 (2026-12-08) 云端同步脚本由共用的「文件管理6.0专用同步」切到复制版「挑战专用」(V2-5xlw38O9MvCtB3R0IazfPZ)，代码完全一致，仅换调用地址，方便挑战答题独立改脚本而不动原脚本。
     6.38 (2026-12-08) 📒 流水账行不再“看着像文件又没操作”：行上标「点开看说明」，点一下弹说明卡——它是按终身号把多格场次记录合成的展示行，不是文件夹、没有上传/下载/改名；要看明细去「学情→学生→云端流水账」。
     6.37 (2026-12-08) 修「总账-/学生- 在文件管理器里看不见」：这两类文件是宿主推送时落在根上的（folder 为空），6.23 起根目录只显示文件夹，于是被折叠藏掉。现进「学生」文件夹（FOLDER_STU__*）时，把没挂文件夹的「总账-/学生-/场次记录_」一并显示，根目录仍保持只列文件夹。
@@ -103,7 +104,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>文件管理 v6.39</title>
+<title>文件管理 v6.40</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:40px}
@@ -145,7 +146,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 <body>
 <div id="mainUI">
 <div class="header">
-  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.39</span></h3>
+  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.40</span></h3>
   <div class="header-right">
     <span>路径:</span>
     <span id="folderPath" style="font-weight:bold;color:#b8860b">/</span>
@@ -501,21 +502,18 @@ function closeSelf(){
 function genFileId(){return Math.floor(1000000000+Math.random()*9000000000).toString()}
 function countChars(str){return [...(str||'')].length}
 
-// 整JSON拆分：超过30000字符时按整JSON字符串长度切分为多段（每段为一个JSON片段行）
+// 整JSON拆分：超过30000字符按字符流切段；第1段进「文件JSON」，续段横向写进「横向生长起点」列往右
 function splitCloudJson(wholeJson,baseId){
   const totalLen=wholeJson.length;
   if(totalLen<=MAX_CLOUD_CHARS)return null; // 无需拆分
   const totalParts=Math.ceil(totalLen/MAX_CLOUD_CHARS);
-  const parts=[];
+  const segs=[];
   for(let i=0;i<totalParts;i++){
     const start=i*MAX_CLOUD_CHARS;
     const end=Math.min(start+MAX_CLOUD_CHARS,totalLen);
-    const partJson=wholeJson.slice(start,end);
-    const partId=i===0?baseId:baseId+'-'+(i+1);
-    const charCountStr=totalLen+'-'+(i+1)+'/'+totalParts;
-    parts.push({id:partId,json:partJson,charCountStr});
+    segs.push(wholeJson.slice(start,end));
   }
-  return parts;
+  return {segs:segs,totalLen:totalLen,charCountStr:totalLen+'-1/'+totalParts};
 }
 
 // 从云端行整JSON列提取内容（无分片，单行文件JSON为完整JSON）
@@ -528,6 +526,16 @@ function joinCloudFragmentsContent(fragments){
   const sorted=[...fragments].sort((a,b)=>{const pa=parseCharCountStr(a['内容字符数']);const pb=parseCharCountStr(b['内容字符数']);return(pa?pa.part:1)-(pb?pb.part:1)});
   let json='';for(const frag of sorted)json+=frag['文件JSON']||frag['内容']||'';
   try{const p=JSON.parse(json);return p.内容||''}catch(e){return ''}
+}
+
+// 统一取云端完整内容：横向段优先 → 旧 -2 片段 → 单行
+function cloudContentOf(cloudData,fragments){
+  if(cloudData&&Array.isArray(cloudData['横向段'])&&cloudData['横向段'].length){
+    try{const p=JSON.parse(String(cloudData['文件JSON']||'')+cloudData['横向段'].join(''));return p&&p.内容!==undefined?p.内容:''}
+    catch(e){return ''}
+  }
+  if(fragments&&fragments.length>1)return joinCloudFragmentsContent(fragments);
+  return cloudData?extractCloudContent(cloudData):'';
 }
 
 // 解析字符数字段，返回{total,part,totalParts}或null
@@ -556,6 +564,12 @@ async function findCloudFragments(baseId){
 
 // 合并云端拆分片段为完整内容
 async function mergeCloudFragments(baseId,mainFile){
+  // 新式横向生长：续段在「横向生长起点」列往右，直接拼回
+  const grow=mainFile&&mainFile['横向段'];
+  if(Array.isArray(grow)&&grow.length){
+    try{const p=JSON.parse(String(mainFile['文件JSON']||'')+grow.join(''));return p&&p.内容!==undefined?p.内容:''}
+    catch(e){return{error:'横向段拼接后JSON解析失败',partial:true}}
+  }
   const mainParsed=parseCharCountStr(mainFile.内容字符数);
   if(!mainParsed||mainParsed.totalParts<=1)return extractCloudContent(mainFile); // 无需合并：单行整JSON直接解析
   // 检查版本一致性（正牌文件 起点号==终点号）
@@ -611,19 +625,16 @@ async function writeFileToCloudWithSplit({baseId,baseRow,fileName,content,versio
     await cleanupCloudFragments(baseId,1);
     return{success:true,result,partCount:1};
   }
-  // 需要拆分：整JSON按字符流切片，逐段写入（统一ID模式，内容列不再写入）
-  for(let i=0;i<parts.length;i++){
-    const p=parts[i];
-    const result=await callCloudAPI('批量写入',{
-      ID:p.id,
-      本地新文件标识:'true',
-      数据:{ID:p.id,文件名:fileName,起点号:version.toString(),终点号:version.toString(),拥有者:owner||'',文件夹路径:folder||'',内容字符数:p.charCountStr,创建日期:createTime||'',最后上传发起时间:lastUploadTime||'',最后编辑时间:lastEditTime||'',文件JSON:p.json}
-    });
-    if(result.status!=='success')return{success:false,result,failedPart:i+1};
-  }
-  // 清理上轮多余片段
-  await cleanupCloudFragments(baseId,parts.length);
-  return{success:true,partCount:parts.length};
+  // 需要拆分：整JSON按字符流切段；续段横向写进「横向生长起点」列往右，不再新增 -2 行
+  const result=await callCloudAPI('批量写入',{
+    ID:baseId,
+    本地新文件标识:'true',
+    数据:{ID:baseId,文件名:fileName,起点号:version.toString(),终点号:version.toString(),拥有者:owner||'',文件夹路径:folder||'',内容字符数:parts.charCountStr,创建日期:createTime||'',最后上传发起时间:lastUploadTime||'',最后编辑时间:lastEditTime||'',文件JSON:parts.segs[0],横向段:parts.segs.slice(1)}
+  });
+  if(result.status!=='success')return{success:false,result,failedPart:1};
+  // 清理旧版 -2/-3 片段行（历史残留）
+  await cleanupCloudFragments(baseId,1);
+  return{success:true,partCount:parts.segs.length};
 }
 
 function getSyncConfig(){
@@ -4057,9 +4068,7 @@ async function syncTwoPhaseConflict(f,E,S,uploadData,cloudVer){
 
 async function applyCloudDataToLocalBatch(id,cloudData,fragments){
   if(!cloudData)return;
-  let content='';
-  if(fragments&&fragments.length>1)content=joinCloudFragmentsContent(fragments);
-  else content=cloudData?extractCloudContent(cloudData):'';
+  let content=cloudContentOf(cloudData,fragments);
   const cloudVer=parseInt(cloudData['起点号'])||0;
   const idx=getFileIndex();const f=idx.find(x=>x.id===id);
   if(f){
@@ -4369,13 +4378,7 @@ async function downloadCurrentFile(){
     const fragments=result.片段数据;
 
     // 获取完整内容
-    let content='';
-    if(fragments&&fragments.length>1){
-      // 按片段号排序合并整JSON
-      content=joinCloudFragmentsContent(fragments);
-    }else if(cloudData){
-      content=extractCloudContent(cloudData);
-    }
+    let content=cloudContentOf(cloudData,fragments);
 
     if(!content&&content!==''){
       updateSyncButton('❌');
