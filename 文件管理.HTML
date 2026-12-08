@@ -1,6 +1,6 @@
 ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--
-  存储测试网页版 · 文件管理器        当前版本 6.40
+  存储测试网页版 · 文件管理器        当前版本 6.41
   ★ 版本规则(改代码者必读): 每次修改 +0.01, 2.99 升 3.0。
     改完必须同步"三处版本号", 三处一致才算改完:
       ① 本备注的「当前版本」
@@ -8,6 +8,7 @@
       ③ 界面徽标(id=appVersionBadge)里的 v1.xx
     改完重新部署到 GitHub 仓库 FOXFYH/b (见 github助手 CLI)。
   版本沿革:
+    6.41 (2026-12-08) 场次记录流水账也改横向生长：写满 29000 字不再新开 #C02 行，续格写进同一行「横向生长起点」列（T）往右；读活格/读死格/删场均按同行多格识别，旧多行格兼容。内容不再超长时补发空横向段以清残留。
     6.40 (2026-12-08) 超长内容改「横向生长」：整JSON超 30000 字不再新增 -2/-3 行，续段从表头「横向生长起点」列（T 列）起往右依次写（U、V…），读回时按段拼回；旧 -2 行仍兼容读取。云端「文件管理器6.0 挑战专用」脚本同步支持横向段读写。
     6.39 (2026-12-08) 云端同步脚本由共用的「文件管理6.0专用同步」切到复制版「挑战专用」(V2-5xlw38O9MvCtB3R0IazfPZ)，代码完全一致，仅换调用地址，方便挑战答题独立改脚本而不动原脚本。
     6.38 (2026-12-08) 📒 流水账行不再“看着像文件又没操作”：行上标「点开看说明」，点一下弹说明卡——它是按终身号把多格场次记录合成的展示行，不是文件夹、没有上传/下载/改名；要看明细去「学情→学生→云端流水账」。
@@ -104,7 +105,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>文件管理 v6.40</title>
+<title>文件管理 v6.41</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:40px}
@@ -146,7 +147,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 <body>
 <div id="mainUI">
 <div class="header">
-  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.40</span></h3>
+  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.41</span></h3>
   <div class="header-right">
     <span>路径:</span>
     <span id="folderPath" style="font-weight:bold;color:#b8860b">/</span>
@@ -618,7 +619,7 @@ async function writeFileToCloudWithSplit({baseId,baseRow,fileName,content,versio
     const result=await callCloudAPI('批量写入',{
       ID:baseId,
       本地新文件标识:'true',
-      数据:{ID:baseId,文件名:fileName,起点号:version.toString(),终点号:version.toString(),拥有者:owner||'',文件夹路径:folder||'',内容字符数:String(totalChars),创建日期:createTime||'',最后上传发起时间:lastUploadTime||'',最后编辑时间:lastEditTime||'',文件JSON:wholeJson}
+      数据:{ID:baseId,文件名:fileName,起点号:version.toString(),终点号:version.toString(),拥有者:owner||'',文件夹路径:folder||'',内容字符数:String(totalChars),创建日期:createTime||'',最后上传发起时间:lastUploadTime||'',最后编辑时间:lastEditTime||'',文件JSON:wholeJson,横向段:[]}
     });
     if(result.status!=='success')return{success:false,result};
     // 清理可能的上轮残留片段
