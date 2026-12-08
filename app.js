@@ -2521,7 +2521,7 @@
             var folder='FOLDER_SYS__'+user;
             var data={'拥有者':user,'ID':fid,'文件名':name,'内容':content,'起点号':String(s),'终点号':String(e),'文件夹路径':folder,'最后上传发起时间':ts,'最后编辑时间':ts,'同步时间':ts,'MD5':'','内容字符数':String([...content].length),'创建日期':(f&&f.createTime)||'','文件JSON':JSON.stringify({id:fid,name:name,内容:content,起点号:s,终点号:e,拥有者:user,文件夹路径:folder,创建日期:(f&&f.createTime)||'',最后编辑时间:ts,内容字符数:[...content].length})};
             var call=function(argv){
-                var body={webhookUrl:'https://www.kdocs.cn/api/v3/ide/file/519302387327/script/V2-6t4db1ZSsEPesqKsD7aj3/sync_task',message:{Context:{argv:argv}}};
+                var body={webhookUrl:'https://www.kdocs.cn/api/v3/ide/file/519302387327/script/V2-5xlw38O9MvCtB3R0IazfPZ/sync_task',message:{Context:{argv:argv}}};
                 return fetch('https://1408347752-dxgsap4qrj.ap-guangzhou.tencentscf.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
                     .then(function(r){return r.json()}).then(function(j){return (j.data&&j.data.result)||j});
             };
@@ -2605,7 +2605,7 @@
             var self=this;
             var doRead=function(){
             var call=function(argv){
-                var body={webhookUrl:'https://www.kdocs.cn/api/v3/ide/file/519302387327/script/V2-6t4db1ZSsEPesqKsD7aj3/sync_task',message:{Context:{argv:argv}}};
+                var body={webhookUrl:'https://www.kdocs.cn/api/v3/ide/file/519302387327/script/V2-5xlw38O9MvCtB3R0IazfPZ/sync_task',message:{Context:{argv:argv}}};
                 return fetch('https://1408347752-dxgsap4qrj.ap-guangzhou.tencentscf.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
                     .then(function(r){return r.json()}).then(function(j){return (j.data&&j.data.result)||j});
             };
@@ -2782,7 +2782,7 @@
             }catch(e){return 'L'+Date.now().toString(36)}
         },
         _cloudCall:function(argv){
-            var body={webhookUrl:'https://www.kdocs.cn/api/v3/ide/file/519302387327/script/V2-6t4db1ZSsEPesqKsD7aj3/sync_task',message:{Context:{argv:argv}}};
+            var body={webhookUrl:'https://www.kdocs.cn/api/v3/ide/file/519302387327/script/V2-5xlw38O9MvCtB3R0IazfPZ/sync_task',message:{Context:{argv:argv}}};
             return fetch('https://1408347752-dxgsap4qrj.ap-guangzhou.tencentscf.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
                 .then(function(r){return r.json()}).then(function(j){return (j.data&&j.data.result)||j});
         },
@@ -2794,7 +2794,7 @@
             if(!App.Login||!App.Login.isLoggedIn())return;
             this._activeLockId='';
             try{
-                var body=JSON.stringify({webhookUrl:'https://www.kdocs.cn/api/v3/ide/file/519302387327/script/V2-6t4db1ZSsEPesqKsD7aj3/sync_task',message:{Context:{argv:{表格名:'抽奖考试',操作:'解锁',用户名:App.Login._username,密码:App.Login._password,锁登记处:locker}}}});
+                var body=JSON.stringify({webhookUrl:'https://www.kdocs.cn/api/v3/ide/file/519302387327/script/V2-5xlw38O9MvCtB3R0IazfPZ/sync_task',message:{Context:{argv:{表格名:'抽奖考试',操作:'解锁',用户名:App.Login._username,密码:App.Login._password,锁登记处:locker}}}});
                 var url='https://1408347752-dxgsap4qrj.ap-guangzhou.tencentscf.com';
                 if(navigator.sendBeacon){
                     try{ if(navigator.sendBeacon(url,new Blob([body],{type:'application/json'})))return }catch(_){}
