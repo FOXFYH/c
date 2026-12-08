@@ -1,6 +1,6 @@
 ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--
-  存储测试网页版 · 文件管理器        当前版本 6.34
+  存储测试网页版 · 文件管理器        当前版本 6.35
   ★ 版本规则(改代码者必读): 每次修改 +0.01, 2.99 升 3.0。
     改完必须同步"三处版本号", 三处一致才算改完:
       ① 本备注的「当前版本」
@@ -8,6 +8,7 @@
       ③ 界面徽标(id=appVersionBadge)里的 v1.xx
     改完重新部署到 GitHub 仓库 FOXFYH/b (见 github助手 CLI)。
   版本沿革:
+    6.35 (2026-12-08) 星标防误触：文件行的 ★/☆ 不再点一下就切，改为弹窗确认，写明「设为星标＝内容常驻本地、清缓存不淘汰、不改版本号/不优先上传」或「取消星标＝改存 IndexedDB、空间紧张可能被清、云端不受影响」，确认后才生效。
     6.34 (2026-12-08) 修「冲突点了处置没效果、同步完又弹同样两个冲突」：真因是冲突处置三件套（用本地覆盖云端 / 接受云端 / 另存冲突版本）开头都调 syncCurrentFileFromLocal()，它把 currentFileName 改回宿主“当前打开文件”——弹窗里的冲突文件是学生-stu_heng，实际处理的却是当前打开的另一个文件，所以该文件永远消不掉。改法：弹窗时把目标钉进 conflictFileName，三个处置全按它取文件名与内容（内容缺失时按名从缓存/IDB 取），不再调 syncCurrentFileFromLocal；同一文件弹窗未关时不再叠加第二个弹窗。CDP 桩测：宿主当前=A、冲突=B，点本地覆盖云端后请求 ID=IDB、B 的 S/E 对齐、弹窗关闭。
     6.33 (2026-12-08) 冲突弹窗写明文件名与 S/E/云端号（2.125/2.124），取消 15 秒自动忽略；系统文件常驻；本地/云端号分栏显示。
     6.27 (2026-11-16) 修勾选报错：批量操作条在 6.23 改版时已移除，但 click 委托里还留着 `updateBatchBar()` 调用（函数不存在）→ 每次点勾选框都抛 ReferenceError。删掉该调用，勾选只切换自己的勾选态（CDP 实测 pageerror 归零）。
@@ -98,7 +99,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>文件管理 v6.34</title>
+<title>文件管理 v6.35</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:40px}
@@ -140,7 +141,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 <body>
 <div id="mainUI">
 <div class="header">
-  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.34</span></h3>
+  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.35</span></h3>
   <div class="header-right">
     <span>路径:</span>
     <span id="folderPath" style="font-weight:bold;color:#b8860b">/</span>
@@ -811,6 +812,37 @@ function setStarred(id,val){
   const o=_readFileObjSync(id);
   if(o)_persistFileObj(id,o);   // 立即按新的分层规则迁移落地
   return true;
+}
+
+// 6.35：星标容易误触——切换前弹窗说清利害，确认后才生效
+function askToggleStar(id){
+  const f=getFileIndex().find(x=>x.id===id);
+  if(!f){toast('这条不是本地文件，无法设星标');return}
+  const on=!f.star;
+  const name=f.name||'（未命名）';
+  const tip=on
+    ? '设为星标后：该文件内容常驻本地，不参与缓存淘汰（本地存储超 70% 清理时也不会删它）。\n不影响：起点号/终点号不变、不会优先上传、不会自动打开。\n代价：会占用本地存储空间。'
+    : '取消星标后：内容改存 IndexedDB，本地空间紧张时可能被清掉（云端版本不受影响，仍可重新下载）。';
+  const ov=document.createElement('div');
+  ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:10001';
+  ov.innerHTML='<div style="background:#fff;border-radius:10px;padding:18px 20px;max-width:360px;width:88%;box-shadow:0 10px 30px rgba(0,0,0,.25)">'
+    + '<div style="font-size:15px;font-weight:bold;color:#333;margin-bottom:8px">'+(on?'★ 设为星标？':'☆ 取消星标？')+'</div>'
+    + '<div style="font-size:12px;color:#666;line-height:1.6;white-space:pre-wrap;margin-bottom:14px">文件：'+name+'\n\n'+tip+'</div>'
+    + '<div style="display:flex;justify-content:flex-end;gap:8px">'
+    + '<button id="_starCancel" style="padding:5px 14px;border:1px solid #ccc;background:#fff;border-radius:5px;cursor:pointer;font-size:12px;font-family:inherit">取消</button>'
+    + '<button id="_starOk" style="padding:5px 14px;border:1px solid #4A90D9;background:#4A90D9;color:#fff;border-radius:5px;cursor:pointer;font-size:12px;font-family:inherit">'+(on?'设为星标':'取消星标')+'</button>'
+    + '</div></div>';
+  document.body.appendChild(ov);
+  const close=()=>{try{document.body.removeChild(ov)}catch(e){}};
+  ov.addEventListener('click',ev=>{if(ev.target===ov)close()});
+  ov.querySelector('#_starCancel').onclick=close;
+  ov.querySelector('#_starOk').onclick=function(){
+    close();
+    setStarred(id,on);
+    renderFileList();
+    notifyParent('starChanged',{id:id,star:isStarred(id)});
+    toast(on?'已设为星标（内容常驻本地）':'已取消星标');
+  };
 }
 
 // 分层判定
@@ -2248,7 +2280,7 @@ document.getElementById('fileList').addEventListener('click',function(e){
     return;
   }
   const star=e.target.closest('[data-star]');
-  if(star){e.stopPropagation();const sid=star.getAttribute('data-star');setStarred(sid,!isStarred(sid));renderFileList();notifyParent('starChanged',{id:sid,star:isStarred(sid)});return}
+  if(star){e.stopPropagation();const sid=star.getAttribute('data-star');askToggleStar(sid);return}
   const del=e.target.closest('[data-del]');
   if(del){e.stopPropagation();deleteFileById(del.getAttribute('data-del'));return}
   const delFolder=e.target.closest('[data-del-folder]');
