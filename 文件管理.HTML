@@ -1,6 +1,6 @@
 ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--
-  存储测试网页版 · 文件管理器        当前版本 6.36
+  存储测试网页版 · 文件管理器        当前版本 6.33
   ★ 版本规则(改代码者必读): 每次修改 +0.01, 2.99 升 3.0。
     改完必须同步"三处版本号", 三处一致才算改完:
       ① 本备注的「当前版本」
@@ -8,7 +8,6 @@
       ③ 界面徽标(id=appVersionBadge)里的 v1.xx
     改完重新部署到 GitHub 仓库 FOXFYH/b (见 github助手 CLI)。
   版本沿革:
-    6.36 (2026-12-08) 撤销 6.35 误加的「无条件同步」（默认 300 秒全量核对）：设置项、默认配置、迁移与保存全部删除；checkAutoSyncTriggers 恢复「检查间隔(分)」定时触发；triggerLoginSync 恢复启动直接 batchSync；删掉 runFullReconcile。起因：该需求实为快速记事本，误发到本项目。
     6.27 (2026-11-16) 修勾选报错：批量操作条在 6.23 改版时已移除，但 click 委托里还留着 `updateBatchBar()` 调用（函数不存在）→ 每次点勾选框都抛 ReferenceError。删掉该调用，勾选只切换自己的勾选态（CDP 实测 pageerror 归零）。
 6.26 (2026-11-16) 文件夹单击即进入：此前单击文件夹只记 selectedFolderId（界面无任何变化），必须再点「打开」按钮或双击才进——老板实测「点文件夹没反应」。改法：click 委托里 data-folder 分支直接 navigateFolder（勾选框 [data-check] 与删除 ✕ [data-del-folder] 除外，仍按原逻辑）。双击与「打开」按钮保留。
 6.25 (2026-11-16) 修「临时行 _TL 删不掉」：① 删除兜底——删云端文件时按正牌 ID 查不到行，再按 `<正牌ID>_TL` 查一次，查到就删临时行（以前直接走「云端本来就没这行」→ 静默跳过、行永久留在云端、界面留一条删不掉的 ☁️ 行）；删完连本地索引里的 _TL 残留条目一并清掉。② 转正看门——`syncOneFileTwoPhase` 与批量两阶段里，「收为临时」不再立刻 `clearNewFileFlag`，必须等「转正确认＝转正成功」才清 isNewFile；转正失败保留标记，下次同步重试，「有正牌行才算转正完成」。③ ☁️ 仅存云端行若 ID 以 `_TL` 结尾，行内标注橙色「临时行」并给 ✕ 删除按钮（走同一个删除兜底）。
@@ -97,7 +96,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>文件管理 v6.36</title>
+<title>文件管理 v6.33</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:40px}
@@ -139,7 +138,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 <body>
 <div id="mainUI">
 <div class="header">
-  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.36</span></h3>
+  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.33</span></h3>
   <div class="header-right">
     <span>路径:</span>
     <span id="folderPath" style="font-weight:bold;color:#b8860b">/</span>
@@ -269,7 +268,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
     <div style="border:1px solid #f9e79f;border-radius:6px;padding:8px 10px;margin-bottom:10px;background:#fefce8">
       <div style="font-size:12px;font-weight:bold;color:#b7950b;margin-bottom:6px">📝 日志参数</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 10px">
-        <div><label style="font-size:11px;color:#666">保留条数</label><input id="syncOplogMax" type="number" value="20" min="10" max="500" style="width:100%;padding:3px 6px;border:1px solid #ddd;border-radius:3px;font-size:11px;margin-top:2px" title="收发日志最多保留的条数，超出后自动淘汰最旧的"></div>
+        <div><label style="font-size:11px;color:#666">保留条数</label><input id="syncOplogMax" type="number" value="50" min="10" max="500" style="width:100%;padding:3px 6px;border:1px solid #ddd;border-radius:3px;font-size:11px;margin-top:2px" title="收发日志最多保留的条数，超出后自动淘汰最旧的"></div>
         <div><label style="font-size:11px;color:#666">保留天数</label><input id="syncOplogKeepDays" type="number" value="7" min="1" max="60" style="width:100%;padding:3px 6px;border:1px solid #ddd;border-radius:3px;font-size:11px;margin-top:2px" title="每日 Webhook 消耗统计与日志的保留天数，超过后自动清理"></div>
       </div>
     </div>
@@ -377,7 +376,7 @@ function initAuthBar(){
 // 存储键名生成函数：所有 localStorage 键通过此函数生成
 function K(suffix){return APP_PREFIX+'_'+suffix}
 
-const DEFAULT_SYNC_CONFIG={enabled:true,apiUrl:PRIMARY_API_URLS[0],webhookUrl:'https://www.kdocs.cn/api/v3/ide/file/519302387327/script/V2-6t4db1ZSsEPesqKsD7aj3/sync_task',token:'',cloudCheckInterval:5,syncThreshold:10,syncDeltaInterval:5,sheetName:'抽奖考试',retryCount:5,retryInterval:2,conflictMode:'manual',semiAutoThreshold:100,semiAutoDownloadLoss:4,semiAutoUploadLoss:4,taskInterval:0,appPrefix:'exam',cacheMaxUsage:0.7,cacheMaxFileChars:1000000,mirrorPrefix:'系统-',autoRefreshOnOpen:true,autoRefreshAfterAction:true,oplogMax:20,oplogKeepDays:7};
+const DEFAULT_SYNC_CONFIG={enabled:true,apiUrl:PRIMARY_API_URLS[0],webhookUrl:'https://www.kdocs.cn/api/v3/ide/file/519302387327/script/V2-6t4db1ZSsEPesqKsD7aj3/sync_task',token:'',cloudCheckInterval:5,syncThreshold:10,syncDeltaInterval:5,sheetName:'抽奖考试',retryCount:5,retryInterval:2,conflictMode:'manual',semiAutoThreshold:100,semiAutoDownloadLoss:4,semiAutoUploadLoss:4,taskInterval:0,appPrefix:'exam',cacheMaxUsage:0.7,cacheMaxFileChars:1000000,mirrorPrefix:'系统-',autoRefreshOnOpen:true,autoRefreshAfterAction:true,oplogMax:50,oplogKeepDays:7};
 
 let syncConfig=null;
 let cloudFileCache=new Map();
@@ -642,8 +641,6 @@ function getSyncConfig(){
   if(syncConfig.appPrefix===undefined){syncConfig.appPrefix=DEFAULT_SYNC_CONFIG.appPrefix;saveSyncConfig(syncConfig)}
   if(syncConfig.sheetName===undefined){syncConfig.sheetName='';saveSyncConfig(syncConfig)}
   if(syncConfig.oplogMax===undefined){syncConfig.oplogMax=DEFAULT_SYNC_CONFIG.oplogMax;saveSyncConfig(syncConfig)}
-  // 2.129：老板要求收发日志只显示最近 20 条；旧默认 50 自动迁到 20
-  if(parseInt(syncConfig.oplogMax)===50){syncConfig.oplogMax=20;saveSyncConfig(syncConfig)}
   if(syncConfig.oplogKeepDays===undefined){syncConfig.oplogKeepDays=DEFAULT_SYNC_CONFIG.oplogKeepDays;saveSyncConfig(syncConfig)}
   return syncConfig;
 }
@@ -1033,7 +1030,7 @@ function _pruneEntries(arr,keepDays,max){
 }
 function recordWebhookLog(action,params,result,ms){
   const cfg=getSyncConfig();
-  const max=Math.max(1,parseInt(cfg.oplogMax)||20);
+  const max=Math.max(1,parseInt(cfg.oplogMax)||50);
   const keepDays=Math.max(1,parseInt(cfg.oplogKeepDays)||7);
   const item={t:Date.now(),a:action,s:oplogSummary(action,params),ok:(result&&result.status==='success')?1:0,ms:ms};
   let arr=[];
@@ -1057,7 +1054,7 @@ function renderOplog(){
   const hintEl=document.getElementById('oplogHint');
   if(!statsEl||!listEl)return;
   const cfg=getSyncConfig();
-  const max=Math.max(1,parseInt(cfg.oplogMax)||20);
+  const max=Math.max(1,parseInt(cfg.oplogMax)||50);
   const keepDays=Math.max(1,parseInt(cfg.oplogKeepDays)||7);
   let arr=[];
   try{arr=JSON.parse(localStorage.getItem(K('oplog'))||'[]');if(!Array.isArray(arr))arr=[]}catch(e){arr=[]}
@@ -1068,7 +1065,7 @@ function renderOplog(){
   const days=_keepDaysList(keepDays);
   const today=_todayStr();
   let total=0;days.forEach(function(k){total+=(parseInt(daily[k])||0)});
-  let statsHtml='<div style="margin-bottom:4px"><b>今天共 '+(parseInt(daily[today])||0)+' 条</b><span style="color:#888">（0 点起，一次发送+回值算一条）</span>　<span style="color:#888">近 '+keepDays+' 天合计：'+total+' 条</span></div>';
+  let statsHtml='<div style="margin-bottom:4px"><b>今日 Webhook 消耗：'+(parseInt(daily[today])||0)+' 次</b>　<span style="color:#888">近 '+keepDays+' 天合计：'+total+' 次</span></div>';
   statsHtml+='<div style="display:flex;flex-wrap:wrap;gap:6px">';
   days.forEach(function(k){statsHtml+='<span style="background:#fff;border:1px solid #cfe0f7;border-radius:4px;padding:1px 6px;font-size:11px">'+k.slice(5)+'：'+(parseInt(daily[k])||0)+'</span>';});
   statsHtml+='</div>';
@@ -3563,7 +3560,7 @@ function showSyncSettings(){
   document.getElementById('syncCacheMaxFileChars').value=config.cacheMaxFileChars||1000000;
   document.getElementById('syncEnabled').checked=config.enabled!==false;
   document.getElementById('syncAutoRefreshOnOpen').checked=config.autoRefreshOnOpen!==false;
-  document.getElementById('syncOplogMax').value=config.oplogMax||20;
+  document.getElementById('syncOplogMax').value=config.oplogMax||50;
   document.getElementById('syncOplogKeepDays').value=config.oplogKeepDays||7;
 }
 
@@ -3595,7 +3592,7 @@ function saveSyncSettings(){
     cacheMaxUsage:(parseInt(document.getElementById('syncCacheMaxUsage').value)||70)/100,
     cacheMaxFileChars:parseInt(document.getElementById('syncCacheMaxFileChars').value)||1000000,
     autoRefreshOnOpen:document.getElementById('syncAutoRefreshOnOpen').checked,
-    oplogMax:parseInt(document.getElementById('syncOplogMax').value)||20,
+    oplogMax:parseInt(document.getElementById('syncOplogMax').value)||50,
     oplogKeepDays:parseInt(document.getElementById('syncOplogKeepDays').value)||7
   };
   saveSyncConfig(config);
