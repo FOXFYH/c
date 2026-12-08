@@ -1,6 +1,6 @@
 ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--
-  存储测试网页版 · 文件管理器        当前版本 6.30
+  存储测试网页版 · 文件管理器        当前版本 6.31
   ★ 版本规则(改代码者必读): 每次修改 +0.01, 2.99 升 3.0。
     改完必须同步"三处版本号", 三处一致才算改完:
       ① 本备注的「当前版本」
@@ -96,7 +96,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>文件管理 v6.30</title>
+<title>文件管理 v6.31</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:40px}
@@ -138,7 +138,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 <body>
 <div id="mainUI">
 <div class="header">
-  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.30</span></h3>
+  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.31</span></h3>
   <div class="header-right">
     <span>路径:</span>
     <span id="folderPath" style="font-weight:bold;color:#b8860b">/</span>
@@ -2122,10 +2122,14 @@ function renderFileList(){
     const charCount=fd?countChars(fd.data):(f.contentLength||0);
     const charHtml=`<span style="font-size:9px;color:#999" title="内容字符数">${charCount}字</span> `;
     const starHtml=`<span data-star="${fid}" title="${f.star?'已星标（内容常年落盘 localStorage）：点击取消':'未星标（内容存 IndexedDB）：点击设为星标'}" style="cursor:pointer;font-size:12px;margin-left:3px;color:${f.star?'#f5b301':'#ccc'}">${f.star?'★':'☆'}</span>`;
-    // 2.124：只显示本地「起点号S / 终点号E」；云端号不再混入。E 永远从索引取，不因内容没缓存就显示成 '-'
+    // 2.126：本地文件→只显示本地 S/E；没下载到本地的（cloudOnly）→只显示云端号，不写本地号
     const sVal=(f.s===undefined||f.s===null)?0:(parseInt(f.s)||0);
     const eVal=(f.e===undefined||f.e===null)?sVal:(parseInt(f.e)||0);
-    const verInfo=`<span style="font-size:9px" title="本地起点号S：上次与云端一致的版本">S=${sVal}</span><span style="font-size:9px;color:#aaa;margin:0 1px">/</span><span style="font-size:9px" title="本地终点号E：本地最新版本；E>S 表示有待上传改动">E=${eVal}</span>`;
+    const _cfv=cloudFileCache.get(fid);
+    const _cloudNo=_cfv?(parseInt(_cfv.起点号||'0')||0):sVal;
+    const verInfo=f.cloudOnly
+      ? `<span style="font-size:9px;color:#9b59b6" title="仅存于云端、本地未下载；这是云端版本号">☁=${_cloudNo}</span>`
+      : `<span style="font-size:9px" title="本地起点号S：上次与云端一致的版本">S=${sVal}</span><span style="font-size:9px;color:#aaa;margin:0 1px">/</span><span style="font-size:9px" title="本地终点号E：本地最新版本；E>S 表示有待上传改动">E=${eVal}</span>`;
     const idHtml=`<span style="font-size:8px;color:#aaa;font-family:monospace" title="文件ID">${fid.substring(0,8)}</span> `;
     return `<div class="file-item${active}" data-id="${fid}" data-name="${enc}">
       <div class="file-check" data-check="file" data-id="${fid}"><div class="chkbox${selectedBatchSet.has(fid)?' checked':''}"><span class="chktick">✓</span></div></div>
@@ -2140,8 +2144,8 @@ function renderFileList(){
   const cloudRow=cf=>{
     const cloudChar=cf.内容字符数?((()=>{const p=parseCharCountStr(cf.内容字符数);return p?p.total:parseInt(cf.内容字符数)||0})()) :0;
     const charHtml=`<span style="font-size:9px;color:#999" title="云端字符数">${cloudChar}字</span> `;
-    // 2.124：云端独有行不显示云端号；本地号尚未建立，明确写「未建」
-    const verInfo=`<span style="font-size:9px;color:#ccc" title="本地尚未建立此文件">S=—</span><span style="font-size:9px;color:#aaa;margin:0 1px">/</span><span style="font-size:9px;color:#ccc" title="本地尚未建立此文件">E=—</span>`;
+    // 2.126：只存于云端的行，只显示云端号，不显示本地 S/E
+    const verInfo=`<span style="font-size:9px;color:#9b59b6" title="仅存于云端、本地未下载；这是云端版本号">☁=${cf.ver}</span>`;
     const idHtml=`<span style="font-size:8px;color:#aaa;font-family:monospace" title="文件ID">${cf.id.substring(0,8)}</span> `;
     const cloudStarred=isStarred(cf.id);
     const starHtml=`<span data-star="${cf.id}" title="${cloudStarred?'已星标（内容常年落盘 localStorage）：点击取消':'未星标（内容存 IndexedDB）：点击设为星标'}" style="cursor:pointer;font-size:12px;margin-left:3px;color:${cloudStarred?'#f5b301':'#ccc'}">${cloudStarred?'★':'☆'}</span>`;
