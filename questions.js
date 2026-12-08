@@ -344,8 +344,11 @@ if(_fpath.length){var _allp=cloudOnlyBanks.length;cloudOnlyBanks=cloudOnlyBanks.
             var counts=this._folderCounts();
             var compact=(function(){try{return localStorage.getItem('exam_bank_compact')==='1'}catch(e){return false}})();
             var html='';
-            Object.keys(counts).sort().forEach(function(tag){
-                var label=App.Questions.folderLabel(tag),n=counts[tag];
+            // 2026-12-08：根层固定四个题型文件夹（没题也显示 0 个），题库一律先进题型夹，不许平铺、不许串夹
+            var _path=this._folderPath||[];
+            var _keys=(_path.length===0)?(App.BankTypes.ALL||['single','pinyin','reading','fill']).slice():Object.keys(counts).sort();
+            _keys.forEach(function(tag){
+                var label=App.Questions.folderLabel(tag),n=counts[tag]||0;
                 if(compact){
                     html+='<div class="bank-card folder-card compact" onclick="App.Questions.folderEnter(\''+String(tag).replace(/'/g,'')+'\')"><div class="bc-line"><span class="bcl-name">📁 '+label+'</span><span class="bcl-count">'+n+' 个题库</span><span class="bcl-arrow">▸</span></div></div>';
                 }else{
