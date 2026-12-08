@@ -1,6 +1,6 @@
 ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--
-  存储测试网页版 · 文件管理器        当前版本 6.32
+  存储测试网页版 · 文件管理器        当前版本 6.33
   ★ 版本规则(改代码者必读): 每次修改 +0.01, 2.99 升 3.0。
     改完必须同步"三处版本号", 三处一致才算改完:
       ① 本备注的「当前版本」
@@ -96,7 +96,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>文件管理 v6.32</title>
+<title>文件管理 v6.33</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:40px}
@@ -138,7 +138,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 <body>
 <div id="mainUI">
 <div class="header">
-  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.32</span></h3>
+  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.33</span></h3>
   <div class="header-right">
     <span>路径:</span>
     <span id="folderPath" style="font-weight:bold;color:#b8860b">/</span>
@@ -1956,8 +1956,10 @@ async function overwriteCloudWithLocal(){
     toast('正在覆盖云端...');
     syncCurrentFileFromLocal();
     const fileName=currentFileName||'';
-    const content=currentFileContent;
-    if(!fileName||!content){toast('无法覆盖：缺少文件名或内容');closeSyncConflict();return}
+    // 2.128：内容没在内存里时，按文件名从本地缓存/IndexedDB 重新取一次，避免“点覆盖却没内容”静默失败
+    let content=currentFileContent;
+    if(!content){const _fd=loadFileData(fileName);content=_fd?(_fd.data||''):''}
+    if(!fileName||!content){toast('无法覆盖：缺少文件名或内容（本地这份内容还没缓存，先点开文件再试）');closeSyncConflict();return}
     const meta=getFileMeta(fileName);
     const localE=getFileVersion(fileName); // 本地终点号E
     const localS=getLastSyncVersion(fileName); // 本地起点号S
@@ -4540,6 +4542,11 @@ window.addEventListener('message',function(e){
         window._lastIdxScan=Date.now();
         setTimeout(function(){try{refreshCloudIndex()}catch(e){}},300);
       }
+      // 2.128：系统级文件必须留一份在本地——打开管理时，发现哪个系统文件只在云端就立刻补拉
+      if(data.type==='open'){
+        const _sysCloud=getFileIndex().filter(function(f){return !isFolderItem(f)&&f.cloudOnly&&/^EXAM_SYS_/.test(String(f.id||''))}).map(function(f){return f.id});
+        if(_sysCloud.length){setTimeout(function(){try{pullAllCloudFilesByIds(_sysCloud)}catch(e){}},600)}
+      }
       renderFileList();
       // 如果cloudFileCache为空，主动读取云端索引以显示同步状态
       if(cloudFileCache.size===0&&AUTH_USERNAME&&AUTH_PASSWORD){
@@ -4720,7 +4727,7 @@ window.addEventListener('message',function(e){
       (async function(){
         try{
           const userName=AUTH_USERNAME||'';
-          const STD=[['EXAM_SYS_STUDENT_INFO','系统-学生信息'],['EXAM_SYS_RECORDS','系统-考试数据'],['EXAM_SYS_LEVELS','系统-等级设置']];
+          const STD=[['EXAM_SYS_STUDENT_INFO','系统-学生信息'],['EXAM_SYS_RECORDS','系统-考试数据'],['EXAM_SYS_LEVELS','系统-等级设置'],['EXAM_SYS_TOTALS','系统-学生总成绩']];
           // 一次「批量读取」直接拿回验证行 + 3 个系统文件（含内容），约 1 秒；
           // 不用「读取索引」——表格行数多了以后它要逐格读上千个单元格，云端函数 3 秒上限一到就整体超时，
           // 门禁便永远拿不到数据、一直重试（第几次第几次停不下来）。
