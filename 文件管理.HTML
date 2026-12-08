@@ -1,6 +1,6 @@
 ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--
-  存储测试网页版 · 文件管理器        当前版本 6.37
+  存储测试网页版 · 文件管理器        当前版本 6.38
   ★ 版本规则(改代码者必读): 每次修改 +0.01, 2.99 升 3.0。
     改完必须同步"三处版本号", 三处一致才算改完:
       ① 本备注的「当前版本」
@@ -8,6 +8,7 @@
       ③ 界面徽标(id=appVersionBadge)里的 v1.xx
     改完重新部署到 GitHub 仓库 FOXFYH/b (见 github助手 CLI)。
   版本沿革:
+    6.38 (2026-12-08) 📒 流水账行不再“看着像文件又没操作”：行上标「点开看说明」，点一下弹说明卡——它是按终身号把多格场次记录合成的展示行，不是文件夹、没有上传/下载/改名；要看明细去「学情→学生→云端流水账」。
     6.37 (2026-12-08) 修「总账-/学生- 在文件管理器里看不见」：这两类文件是宿主推送时落在根上的（folder 为空），6.23 起根目录只显示文件夹，于是被折叠藏掉。现进「学生」文件夹（FOLDER_STU__*）时，把没挂文件夹的「总账-/学生-/场次记录_」一并显示，根目录仍保持只列文件夹。
     6.36 (2026-12-08) 修「系统-学生总成绩 一直 0 字、☁️，系统-考试数据 只有云端号」：旧补拉条件只抓 cloudOnly=true，而总成绩是“索引在、cloudOnly=false、内容为空” → 永远不补。改为打开管理时把所有 EXAM_SYS_* 里「只有云端号」或「有索引但本地无内容」的都补拉；批量读取后再查一遍，仍缺的逐个 downloadCloudFileById 兜底（大文件/拆分超时不至于静默失败）。
     6.35 (2026-12-08) 星标防误触：文件行的 ★/☆ 不再点一下就切，改为弹窗确认，写明「设为星标＝内容常驻本地、清缓存不淘汰、不改版本号/不优先上传」或「取消星标＝改存 IndexedDB、空间紧张可能被清、云端不受影响」，确认后才生效。
@@ -101,7 +102,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>文件管理 v6.37</title>
+<title>文件管理 v6.38</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:40px}
@@ -143,7 +144,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 <body>
 <div id="mainUI">
 <div class="header">
-  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.37</span></h3>
+  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.38</span></h3>
   <div class="header-right">
     <span>路径:</span>
     <span id="folderPath" style="font-weight:bold;color:#b8860b">/</span>
@@ -845,6 +846,25 @@ function askToggleStar(id){
     notifyParent('starChanged',{id:id,star:isStarred(id)});
     toast(on?'已设为星标（内容常驻本地）':'已取消星标');
   };
+}
+
+// 6.38：📒 是“多格合成的展示行”，不是文件夹——点一下给说明，别让人猜
+function showLedgerInfo(absId){
+  const ov=document.createElement('div');
+  ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:10001';
+  ov.innerHTML='<div style="background:#fff;border-radius:10px;padding:18px 20px;max-width:380px;width:88%;box-shadow:0 10px 30px rgba(0,0,0,.25)">'
+    + '<div style="font-size:15px;font-weight:bold;color:#333;margin-bottom:8px">📒 这是流水账汇总行</div>'
+    + '<div style="font-size:12px;color:#666;line-height:1.7">'
+    + '终身号：<b>'+String(absId||'')+'</b><br>'
+    + '它把该学生的“场次记录”格按终身号合成一行显示——<b>不是文件夹</b>，也没有上传/下载/改名这些文件操作。<br>'
+    + '想看具体每场记录：回主界面 →「学情」→ 点这个学生 → 积分详情里的「云端流水账」。'
+    + '</div>'
+    + '<div style="display:flex;justify-content:flex-end;margin-top:14px"><button id="_lgOk" style="padding:5px 16px;border:1px solid #4A90D9;background:#4A90D9;color:#fff;border-radius:5px;cursor:pointer;font-size:12px;font-family:inherit">知道了</button></div>'
+    + '</div>';
+  document.body.appendChild(ov);
+  const close=()=>{try{document.body.removeChild(ov)}catch(e){}};
+  ov.addEventListener('click',ev=>{if(ev.target===ov)close()});
+  ov.querySelector('#_lgOk').onclick=close;
 }
 
 // 分层判定
@@ -2221,10 +2241,10 @@ function renderFileList(){
   const ledgerAbsId=name=>{const m=/^场次记录_.+_【([^】]+)】$/.exec(String(name||''));return m?m[1]:''};
   const ledgerTitle=name=>{const m=/^场次记录_(.+)_【([^】]+)】$/.exec(String(name||''));return m?('场次记录_'+m[1]+'【'+m[2]+'】'):String(name||'')};
   const ledgerRow=agg=>`
-    <div class="file-item" style="background:#fffbe8">
+    <div class="file-item" data-ledger="${agg.absId}" style="background:#fffbe8;cursor:pointer">
       <div class="file-main">
-        <div class="file-name" title="学生场次流水账（一生一个文件，云端按活格/死格接力存储）">📒 ${ledgerTitle(agg.title)}</div>
-        <div class="file-meta"><span style="font-size:9px;color:#888;font-family:monospace" title="终身号">${agg.absId}</span><span style="font-size:9px;color:#2e7d32">流水账 · ${agg.count}格</span></div>
+        <div class="file-name" title="学生场次流水账（云端多格合成一行；点一下看说明）">📒 ${ledgerTitle(agg.title)}</div>
+        <div class="file-meta"><span style="font-size:9px;color:#888;font-family:monospace" title="终身号">${agg.absId}</span><span style="font-size:9px;color:#2e7d32">流水账 · ${agg.count}格</span><span style="font-size:9px;color:#999">点开看说明</span></div>
       </div>
       <span class="file-time">-</span>
       <div class="file-acts"></div>
@@ -2288,6 +2308,8 @@ document.getElementById('fileList').addEventListener('click',function(e){
     // ReferenceError，连带后面的逻辑中断。直接删掉这句，勾选只切自己的勾选态。
     return;
   }
+  const lg=e.target.closest('[data-ledger]');
+  if(lg){e.stopPropagation();showLedgerInfo(lg.getAttribute('data-ledger'));return}
   const star=e.target.closest('[data-star]');
   if(star){e.stopPropagation();const sid=star.getAttribute('data-star');askToggleStar(sid);return}
   const del=e.target.closest('[data-del]');
