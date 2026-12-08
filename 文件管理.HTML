@@ -1,6 +1,6 @@
 ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--
-  存储测试网页版 · 文件管理器        当前版本 6.29
+  存储测试网页版 · 文件管理器        当前版本 6.30
   ★ 版本规则(改代码者必读): 每次修改 +0.01, 2.99 升 3.0。
     改完必须同步"三处版本号", 三处一致才算改完:
       ① 本备注的「当前版本」
@@ -96,7 +96,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>文件管理 v6.29</title>
+<title>文件管理 v6.30</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;height:100vh;display:flex;flex-direction:column;overflow:hidden;padding-bottom:40px}
@@ -138,7 +138,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 <body>
 <div id="mainUI">
 <div class="header">
-  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.29</span></h3>
+  <h3>📁 文件管理 <span id="appVersionBadge" class="app-ver" title="挑战答题 文件管理器 版本号">v6.30</span></h3>
   <div class="header-right">
     <span>路径:</span>
     <span id="folderPath" style="font-weight:bold;color:#b8860b">/</span>
@@ -304,7 +304,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:#fff;heig
 
 <div id="sync-conflict-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);z-index:200;justify-content:center;align-items:center">
   <div style="background:#fff;border-radius:10px;padding:20px;width:380px;max-width:90vw;box-shadow:0 8px 30px rgba(0,0,0,.2)">
-    <h3>⚠️ 版本冲突</h3>
+    <h3 id="conflictTitle">⚠️ 版本冲突</h3>
     <p id="conflictDesc" style="font-size:13px;color:#666;margin:10px 0">版本不一致</p>
     <div style="background:#f5f5f5;padding:10px;border-radius:4px;font-size:12px;margin:10px 0">
       <div>本地：S=<span id="syncVersion">-</span> ／ E=<span id="localVersion">-</span></div>
@@ -1807,6 +1807,9 @@ function showSyncConflict(cloudVer,context,passedLocalVer,passedSyncVer){
   // 优先使用调用方传入的版本号，避免重新读取时因竞态拿到不一致的值
   const localVer=passedLocalVer!==undefined?passedLocalVer:getFileVersion(currentFileName);
   const syncVer=passedSyncVer!==undefined?passedSyncVer:getLastSyncVersion(currentFileName);
+  // 2.125：冲突弹窗必须写清是哪个文件在冲突，不能只给三个号
+  const _ctEl=document.getElementById('conflictTitle');
+  if(_ctEl)_ctEl.textContent='⚠️ 版本冲突：'+(currentFileName||'（未知文件）');
   document.getElementById('localVersion').textContent=localVer;
   document.getElementById('cloudVersion').textContent=cloudVer;
   document.getElementById('syncVersion').textContent=syncVer;
@@ -3963,10 +3966,11 @@ async function syncTwoPhaseConflict(f,E,S,uploadData,cloudVer){
   try{
     currentFileName=f.name;
     currentFileContent=(loadFileDataById(f.id)||{}).data||'';
-    pendingCloudVersion=cloudVer;
+    // 2.125：弹窗期间必须保持 currentFileName = 冲突文件；以前这里立刻恢复成上一个文件，
+  // 导致用户点「用本地覆盖云端」时拿到的是别的文件/空名字，提示「缺少文件名」→ 看起来像选了没解决
+  pendingCloudVersion=cloudVer;
     await showSyncConflict(cloudVer,'upload',E,S);
   }catch(err){}
-  currentFileName=prevName;
   return{status:'conflict',version:E};
 }
 
