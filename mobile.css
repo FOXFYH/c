@@ -288,6 +288,8 @@ html[data-ui="mobile"] .bank-grid,
 html[data-ui="mobile"] .student-grid { grid-template-columns: 1fr; gap: 12px; }
 html[data-ui="mobile"] .bank-card,
 html[data-ui="mobile"] .student-card { padding: 14px; }
+html[data-ui="mobile"] .bank-card.folder-card { padding: 0; }
+html[data-ui="mobile"] .bank-card.folder-card > .bc-line { min-height: 44px; }
 
 /* 缺陷 3：题库卡四按钮 28.9 高/12 字 → 每个命中 44 高、字号 13，两行排列 */
 html[data-ui="mobile"] .bank-card .bc-actions { gap: 8px; }
